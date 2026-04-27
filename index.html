@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>materiAI — AI-Powered Scientific Laboratory</title>
+  <meta name="description" content="AI-powered virtual lab for smart material design, prediction, and simulation">
+  <style>
+/* ==========================================
+   materiAI — Design System
+   AI-Powered Scientific Laboratory Platform
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Refined lab palette — softer dark-blue for visual comfort */
+  --bg: #0c1220;
+  --bg-alt: #101828;
+  --bg-sidebar: #0a1018;
+  --card: rgba(15, 25, 45, 0.6);
+  --card-border: rgba(100, 140, 180, 0.1);
+  --card-hover: rgba(20, 35, 60, 0.7);
+  /* Accent colors — used sparingly for highlights only */
+  --blue: #4a9df8;
+  --purple: #7c6cfc;
+  --teal: #00d4aa;
+  --gold: #e8b84a;
+  --red: #e8524a;
+  --cyan: #00c2d4;
+  /* Text — high contrast for readability */
+  --text: #e8f0f8;
+  --text-muted: #7b92ad;
+  --text-dim: #3e5470;
+  --sidebar-w: 230px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(100, 140, 180, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 140, 180, 0.018) 1px, transparent 1px),
+    radial-gradient(ellipse at 15% 50%, rgba(10, 40, 80, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(10, 30, 70, 0.07) 0%, transparent 50%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-dim);
+  border-radius: 3px;
+}
+
+/* ---- Layout ---- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--bg-sidebar) 0%, #051015 100%);
+  border-right: 1px solid rgba(0, 180, 160, 0.1);
+  display: flex; flex-direction: column;
+  padding: 1.5rem 0;
+  z-index: 100;
+  overflow-y: auto;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 1rem;
+  text-decoration: none;
+}
+
+.sidebar-logo .logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.sidebar-logo .logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sidebar-logo .logo-text span {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0 0.75rem;
+}
+
+.nav-section-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  padding: 1rem 0.75rem 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: var(--card);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(79, 142, 247, 0.15), rgba(124, 92, 252, 0.1));
+  color: var(--blue);
+}
+
+.nav-item .nav-icon {
+  font-size: 1.05rem;
+  width: 20px;
+  text-align: center;
+}
+
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ---- Global Material Context Bar ---- */
+.global-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 2rem;
+  background: rgba(10, 16, 24, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.global-bar-left { display: flex; align-items: center; gap: 0.75rem; }
+.global-bar-right { display: flex; align-items: center; gap: 0.75rem; }
+.global-bar-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.active-mat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--purple);
+  background: rgba(124, 108, 252, 0.08);
+  font-size: 0.8rem;
+  color: var(--text);
+  transition: var(--transition);
+}
+
+/* ---- LED Glow Visualization ---- */
+.led-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.led-bulb {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(60,60,60,0.3) 0%, rgba(20,20,20,0.5) 100%);
+  border: 2px solid rgba(255,255,255,0.08);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.led-bulb.glow-low {
+  background: radial-gradient(circle, rgba(255,200,50,0.3) 0%, rgba(100,80,20,0.2) 60%, transparent 100%);
+  box-shadow: 0 0 15px rgba(255,200,50,0.2);
+  border-color: rgba(255,200,50,0.3);
+}
+
+.led-bulb.glow-med {
+  background: radial-gradient(circle, rgba(255,230,100,0.6) 0%, rgba(200,170,50,0.3) 50%, transparent 100%);
+  box-shadow: 0 0 30px rgba(255,220,80,0.4), 0 0 60px rgba(255,200,50,0.15);
+  border-color: rgba(255,220,80,0.5);
+}
+
+.led-bulb.glow-high {
+  background: radial-gradient(circle, rgba(255,255,240,0.95) 0%, rgba(255,240,150,0.6) 30%, rgba(255,200,50,0.2) 70%, transparent 100%);
+  box-shadow: 0 0 40px rgba(255,240,150,0.6), 0 0 80px rgba(255,220,80,0.3), 0 0 120px rgba(255,200,50,0.15);
+  border-color: rgba(255,255,200,0.7);
+}
+
+.led-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Virtual Instrument Panels ---- */
+.vi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.vi-panel {
+  background: rgba(10, 20, 40, 0.5);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  transition: var(--transition);
+}
+
+.vi-panel:hover { border-color: rgba(79, 142, 247, 0.25); }
+
+.vi-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vi-chart { height: 120px; }
+
+/* ---- Digital Twin Panel ---- */
+.dt-panel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.dt-side {
+  background: rgba(10, 20, 40, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.dt-arrow {
+  font-size: 1.5rem;
+  color: var(--teal);
+  animation: pulse 2s infinite;
+}
+
+.dt-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.dt-physical .dt-label { color: var(--gold); }
+.dt-digital .dt-label { color: var(--teal); }
+
+/* ---- Thermal Heatmap ---- */
+.thermal-strip {
+  height: 20px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #1a3a5c, #2563eb, #f59e0b, #ef4444);
+  position: relative;
+  margin: 0.5rem 0;
+}
+
+.thermal-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 28px;
+  background: white;
+  border-radius: 2px;
+  transition: left 0.3s;
+  box-shadow: 0 0 6px rgba(255,255,255,0.5);
+}
+
+.page {
+  display: none;
+  padding: 2.5rem 3rem;
+  animation: fadeIn 0.4s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  backdrop-filter: blur(16px);
+  transition: var(--transition);
+}
+
+.card:hover {
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(79, 142, 247, 0.3);
+}
+
+.btn-secondary {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--card-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--card);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: #050810;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #050810;
+}
+
+/* ---- Forms ---- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.1);
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7fa3' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.form-select option {
+  background: var(--bg-sidebar);
+  color: var(--text);
+}
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* ---- Sliders ---- */
+.slider-group {
+  margin-bottom: 1.25rem;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.slider-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.slider-value {
+  font-size: 0.78rem;
+  color: var(--blue);
+  font-weight: 600;
+  font-family: 'Syne', sans-serif;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 8px rgba(79, 142, 247, 0.4);
+}
+
+/* ---- Property Bars ---- */
+.prop-bar-container {
+  margin-bottom: 0.85rem;
+}
+
+.prop-bar-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.prop-bar-name {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.prop-bar-val {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prop-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prop-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0;
+}
+
+/* ---- Smart Score Gauge ---- */
+.score-gauge {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto 1rem;
+}
+
+.score-gauge .score-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.06);
+}
+
+.score-gauge .score-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.score-gauge .score-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---- Grid Layouts ---- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.flex-row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ---- Badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.badge-blue {
+  background: rgba(79, 142, 247, 0.15);
+  color: var(--blue);
+}
+
+.badge-purple {
+  background: rgba(124, 92, 252, 0.15);
+  color: var(--purple);
+}
+
+.badge-teal {
+  background: rgba(0, 212, 170, 0.15);
+  color: var(--teal);
+}
+
+.badge-gold {
+  background: rgba(245, 166, 35, 0.15);
+  color: var(--gold);
+}
+
+.badge-red {
+  background: rgba(247, 79, 79, 0.15);
+  color: var(--red);
+}
+
+/* ---- Stats ---- */
+.stat-card {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---- Hero ---- */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0, 212, 170, 0.08) 0%, rgba(0, 130, 180, 0.06) 30%, rgba(61, 156, 247, 0.04) 50%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.hero h1 .gradient {
+  background: linear-gradient(135deg, var(--blue), var(--purple), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 550px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  position: relative;
+}
+
+/* ---- Feature Cards ---- */
+.feature-card {
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 142, 247, 0.2);
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.feature-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.feature-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---- Split Layout (Lab) ---- */
+.lab-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 2rem;
+}
+
+.lab-panel {
+  position: sticky;
+  top: 3rem;
+  align-self: start;
+}
+
+/* ---- Results States ---- */
+.result-empty,
+.result-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--text-dim);
+}
+
+.result-empty .empty-icon,
+.result-loading .loading-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+/* ---- Chat ---- */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 6rem);
+  max-height: 700px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-msg {
+  max-width: 80%;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg.ai {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+}
+
+.chat-input-area input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+/* ---- Table ---- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.data-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.83rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ---- Rank Medals ---- */
+.medal {
+  font-size: 1.2rem;
+}
+
+/* ---- Toast ---- */
+.toast-container {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--text);
+  animation: slideInRight 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toast.success {
+  border-left: 3px solid var(--teal);
+}
+
+.toast.error {
+  border-left: 3px solid var(--red);
+}
+
+.toast.info {
+  border-left: 3px solid var(--blue);
+}
+
+/* ---- Toolkit Modal ---- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 16, 0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  max-width: 700px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--text);
+}
+
+/* ---- Periodic Table ---- */
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 2px;
+}
+
+.element-cell {
+  padding: 0.2rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  font-size: 0.55rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.element-cell:hover {
+  background: rgba(79, 142, 247, 0.2);
+  border-color: var(--blue);
+}
+
+.element-cell .el-num {
+  font-size: 0.4rem;
+  color: var(--text-dim);
+}
+
+.element-cell .el-sym {
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+
+/* ---- Experiment History ---- */
+.exp-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.exp-item:hover {
+  border-color: var(--blue);
+}
+
+.exp-item .exp-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.exp-item .exp-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.exp-item .exp-score {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--teal);
+}
+
+/* ---- Chart Containers ---- */
+.chart-wrap {
+  position: relative;
+  height: 280px;
+  margin-top: 1rem;
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---- Loading Spinner ---- */
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .lab-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: var(--transition);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .page {
+    padding: 1.5rem;
+  }
+
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---- Misc ---- */
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--card-border);
+  margin: 2.5rem 0;
+}
+
+/* ---- Helper Text ---- */
+.helper-text {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.2rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ---- Result Tabs ---- */
+.result-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 1.5rem;
+}
+
+.result-tab {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.result-tab:hover {
+  color: var(--text);
+}
+
+.result-tab.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+.result-tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.result-tab-content.active {
+  display: block;
+}
+
+.text-blue {
+  color: var(--blue);
+}
+
+.text-purple {
+  color: var(--purple);
+}
+
+.text-teal {
+  color: var(--teal);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.mb-1 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-2 {
+  margin-bottom: 1rem;
+}
+
+.mb-3 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 2.5rem;
+}
+
+.mt-2 {
+  margin-top: 1rem;
+}
+
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+.gap-2 {
+  gap: 1rem;
+}
+
+/* ---- Subtle Card Depth ---- */
+.card {
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  opacity: 0.25;
+}
+
+/* ---- Quick Compare Zone ---- */
+.qc-zone {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.qc-material {
+  background: rgba(10, 20, 40, 0.4);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  position: relative;
+}
+
+.qc-label {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid;
+}
+
+.qc-label-a { border-color: var(--blue); color: var(--blue); }
+.qc-label-b { border-color: var(--purple); color: var(--purple); }
+
+.qc-vs {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  align-self: center;
+  padding: 1rem 0.5rem;
+}
+
+.qc-slider {
+  display: grid;
+  grid-template-columns: 85px 1fr 30px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.qc-slider input[type="range"] { margin: 0; }
+
+.qc-slider span:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--blue);
+  font-family: 'Syne', sans-serif;
+}
+
+/* Compare Result Rows */
+.qc-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.qc-row:last-child { border-bottom: none; }
+
+.qc-row-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.qc-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.qc-val.winner {
+  background: rgba(0, 212, 170, 0.12);
+  color: var(--teal);
+}
+
+.qc-val.loser {
+  color: var(--text-muted);
+}
+
+.qc-val.tie {
+  color: var(--gold);
+}
+
+.qc-why {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 0 1rem;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .qc-zone { grid-template-columns: 1fr; }
+  .qc-vs { text-align: center; }
+}
+
+/* ---- Interaction Badges (Lab Sliders) ---- */
+.interaction-badge {
+  font-size: 0.7rem;
+  color: var(--teal);
+  min-height: 1.1rem;
+  margin-top: 0.2rem;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.interaction-badge.visible {
+  opacity: 1;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ---- Demo Mode ---- */
+.demo-type-btn {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.demo-type-btn.active {
+  background: linear-gradient(135deg, rgba(79, 142, 247, 0.2), rgba(124, 92, 252, 0.15));
+  border-color: var(--blue);
+  color: var(--text);
+}
+
+.demo-type-btn:hover:not(.active) {
+  border-color: rgba(79, 142, 247, 0.3);
+  color: var(--text);
+}
+
+.demo-output-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.demo-output-card {
+  background: rgba(10, 20, 40, 0.5);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-output-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.demo-output-card.active-pulse::after {
+  opacity: 1;
+  animation: pulse 1.5s infinite;
+}
+
+.demo-output-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.demo-output-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  transition: color 0.3s;
+  line-height: 1.1;
+}
+
+.demo-output-value.value-up {
+  color: var(--teal);
+}
+
+.demo-output-value.value-down {
+  color: var(--gold);
+}
+
+.demo-output-unit {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+/* Signal Strength Bars */
+.demo-signal-bars {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  align-items: flex-end;
+  height: 24px;
+  margin-top: 0.75rem;
+}
+
+.demo-signal-bars span {
+  width: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.demo-signal-bars span:nth-child(1) { height: 6px; }
+.demo-signal-bars span:nth-child(2) { height: 10px; }
+.demo-signal-bars span:nth-child(3) { height: 14px; }
+.demo-signal-bars span:nth-child(4) { height: 18px; }
+.demo-signal-bars span:nth-child(5) { height: 22px; }
+
+.demo-signal-bars span.lit {
+  background: var(--teal);
+  box-shadow: 0 0 6px rgba(0, 212, 170, 0.4);
+}
+
+.demo-signal-bars span.lit-warn {
+  background: var(--gold);
+  box-shadow: 0 0 6px rgba(232, 184, 74, 0.4);
+}
+
+/* Explanation Panel */
+.demo-explanation {
+  background: rgba(0, 212, 170, 0.05);
+  border: 1px solid rgba(0, 212, 170, 0.15);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.demo-explain-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--teal);
+}
+
+.demo-explanation p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Causality Panel */
+.demo-causality {
+  background: rgba(79, 142, 247, 0.05);
+  border: 1px solid rgba(79, 142, 247, 0.12);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.demo-cause, .demo-effect {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.demo-cause {
+  margin-bottom: 0.4rem;
+}
+
+.demo-cause strong {
+  color: var(--teal);
+}
+
+.demo-effect strong {
+  color: var(--blue);
+}
+
+/* ---- Print / PDF Styles ---- */
+@media print {
+  body { background: #fff !important; color: #1a1a2e !important; font-size: 12px; }
+  .sidebar, .toast-container, .modal-overlay,
+  .btn, .chat-input-area, #chat-suggestions { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+  .page { display: block !important; padding: 1rem !important; page-break-after: always; }
+  .card { background: #f5f7fa !important; border: 1px solid #ddd !important; box-shadow: none !important; }
+  .stat-num, .score-num { color: #1a1a2e !important; }
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar-logo" href="#" onclick="navigateTo('home')">
+      <div class="logo-icon">m</div>
+      <div class="logo-text">materi<span>AI</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item active" data-page="home" onclick="navigateTo('home')">
+        <span class="nav-icon">🏠</span> Home
+      </a>
+      <a class="nav-item" data-page="lab" onclick="navigateTo('lab')">
+        <span class="nav-icon">🧪</span> Material Lab
+      </a>
+      <a class="nav-item" data-page="simulation" onclick="navigateTo('simulation')">
+        <span class="nav-icon">🔬</span> Simulation
+      </a>
+      <a class="nav-item" data-page="analysis" onclick="navigateTo('analysis')">
+        <span class="nav-icon">📊</span> Analysis
+      </a>
+      <div class="nav-section-label">Tools</div>
+      <a class="nav-item" data-page="compare" onclick="navigateTo('compare')">
+        <span class="nav-icon">⚖️</span> Compare
+      </a>
+      <a class="nav-item" data-page="sustainability" onclick="navigateTo('sustainability')">
+        <span class="nav-icon">🌿</span> Sustainability
+      </a>
+      <a class="nav-item" data-page="chat" onclick="navigateTo('chat')">
+        <span class="nav-icon">🤖</span> AI Chat
+      </a>
+      <a class="nav-item" data-page="demo" onclick="navigateTo('demo')">
+        <span class="nav-icon">🔬</span> Demo Mode
+      </a>
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item" data-page="dashboard" onclick="navigateTo('dashboard')">
+        <span class="nav-icon">📋</span> Dashboard
+      </a>
+    </nav>
+    <div style="padding: 0 0.75rem; margin-top: auto;">
+      <div class="divider" style="margin:1rem 0"></div>
+      <a class="nav-item" onclick="openToolkit()"><span class="nav-icon">🧰</span> Toolkit</a>
+      <a class="nav-item" onclick="openExperiments()"><span class="nav-icon">📜</span> History</a>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+
+    <!-- Global Material Context Bar -->
+    <div class="global-bar">
+      <div class="global-bar-left">
+        <span class="global-bar-label">Active Material:</span>
+        <div class="active-mat-badge" id="active-mat-badge">⚡ <strong>Piezoelectric</strong> <span style="color:var(--text-dim);font-size:0.7rem">Smart</span></div>
+      </div>
+      <div class="global-bar-right">
+        <select class="form-select" id="global-mat-select" onchange="setActiveMaterial(this.value)" style="width:200px;font-size:0.78rem">
+          <optgroup label="🧠 Smart Materials">
+            <option value="Piezoelectric">⚡ Piezoelectric</option>
+            <option value="SMA">🔩 Shape Memory Alloy</option>
+            <option value="Thermochromic">🌡️ Thermochromic</option>
+            <option value="Electrochromic">🔋 Electrochromic</option>
+          </optgroup>
+          <optgroup label="🚀 Advanced Materials">
+            <option value="Aerogel">☁️ Aerogel</option>
+            <option value="Graphene">⬡ Graphene</option>
+            <option value="CarbonNanotube">🧬 Carbon Nanotube</option>
+            <option value="Metamaterial">🔮 Metamaterial</option>
+          </optgroup>
+          <optgroup label="🏗️ Structural Materials">
+            <option value="SteelAlloy">🏗️ Steel Alloy</option>
+            <option value="Composite">🧱 Composite</option>
+            <option value="Ceramic">🏺 Ceramic</option>
+            <option value="TitaniumAlloy">✈️ Titanium Alloy</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <h1>Design Smart Materials<br>with <span class="gradient">Intelligence</span></h1>
+        <p>AI-powered virtual laboratory for designing, predicting, and simulating next-generation smart materials</p>
+        <p id="home-active-material" style="font-size:0.85rem;margin-top:0.5rem;color:var(--text-muted)">Currently studying: <strong style="color:#7c6cfc">⚡ Piezoelectric</strong></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('lab')">🧪 Start Experiment</button>
+          <button class="btn btn-secondary" onclick="navigateTo('demo')">🔬 Demo Mode</button>
+          <button class="btn btn-secondary" onclick="navigateTo('dashboard')">📋 Dashboard</button>
+        </div>
+      </div>
+
+      <div class="grid-4 mb-4" id="home-stats">
+        <div class="card stat-card" onclick="navigateTo('lab')" style="cursor:pointer"><div class="stat-num text-blue" id="stat-materials">0</div><div class="stat-label">Materials Designed</div></div>
+        <div class="card stat-card" onclick="navigateTo('dashboard')" style="cursor:pointer"><div class="stat-num text-purple" id="stat-experiments">0</div><div class="stat-label">Experiments Run</div></div>
+        <div class="card stat-card" onclick="navigateTo('analysis')" style="cursor:pointer"><div class="stat-num text-teal" id="stat-score">0</div><div class="stat-label">Avg Smart Score</div></div>
+        <div class="card stat-card" onclick="navigateTo('compare')" style="cursor:pointer"><div class="stat-num text-gold" id="stat-comparisons">0</div><div class="stat-label">Comparisons</div></div>
+      </div>
+
+      <!-- Smart Materials -->
+      <h2 class="section-title">🧠 Smart Materials</h2>
+      <p class="section-sub">Materials that respond to environmental stimuli</p>
+      <div class="grid-4 mb-4">
+        <div class="feature-card" onclick="setActiveMaterial('Piezoelectric');navigateTo('lab')"><div class="feature-icon">⚡</div><h3>Piezoelectric</h3><p>Generates electricity from mechanical stress</p><span class="badge badge-purple">Smart</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('SMA');navigateTo('lab')"><div class="feature-icon">🔩</div><h3>Shape Memory Alloy</h3><p>Returns to original shape when heated</p><span class="badge badge-blue">Smart</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Thermochromic');navigateTo('lab')"><div class="feature-icon">🌡️</div><h3>Thermochromic</h3><p>Changes color with temperature</p><span class="badge badge-gold">Smart</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Electrochromic');navigateTo('lab')"><div class="feature-icon">🔋</div><h3>Electrochromic</h3><p>Changes color with voltage</p><span class="badge badge-teal">Smart</span></div>
+      </div>
+
+      <!-- Advanced Materials -->
+      <h2 class="section-title">🚀 Advanced Materials</h2>
+      <p class="section-sub">Cutting-edge materials with extraordinary properties</p>
+      <div class="grid-4 mb-4">
+        <div class="feature-card" onclick="setActiveMaterial('Aerogel');navigateTo('lab')"><div class="feature-icon">☁️</div><h3>Aerogel</h3><p>99.8% air — lightest solid known</p><span class="badge badge-blue">Advanced</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Graphene');navigateTo('lab')"><div class="feature-icon">⬡</div><h3>Graphene</h3><p>Strongest material, 1-atom thick</p><span class="badge badge-purple">Advanced</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('CarbonNanotube');navigateTo('lab')"><div class="feature-icon">🧬</div><h3>Carbon Nanotube</h3><p>100x stronger than steel, ultra-light</p><span class="badge badge-teal">Advanced</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Metamaterial');navigateTo('lab')"><div class="feature-icon">🔮</div><h3>Metamaterial</h3><p>Engineered properties not found in nature</p><span class="badge badge-gold">Advanced</span></div>
+      </div>
+
+      <!-- Structural Materials -->
+      <h2 class="section-title">🏗️ Structural Materials</h2>
+      <p class="section-sub">Load-bearing materials for construction and engineering</p>
+      <div class="grid-4 mb-4">
+        <div class="feature-card" onclick="setActiveMaterial('SteelAlloy');navigateTo('lab')"><div class="feature-icon">🏗️</div><h3>Steel Alloy</h3><p>Enhanced iron-carbon with high strength</p><span class="badge badge-blue">Structural</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Composite');navigateTo('lab')"><div class="feature-icon">🧱</div><h3>Composite</h3><p>Combined materials for multi-property performance</p><span class="badge badge-gold">Structural</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('Ceramic');navigateTo('lab')"><div class="feature-icon">🏺</div><h3>Ceramic</h3><p>Extreme hardness and heat resistance</p><span class="badge badge-purple">Structural</span></div>
+        <div class="feature-card" onclick="setActiveMaterial('TitaniumAlloy');navigateTo('lab')"><div class="feature-icon">✈️</div><h3>Titanium Alloy</h3><p>Lightweight, corrosion-proof, aerospace-grade</p><span class="badge badge-teal">Structural</span></div>
+      </div>
+
+      <h2 class="section-title">Platform Capabilities</h2>
+      <p class="section-sub">Everything you need for smart material research</p>
+      <div class="grid-3">
+        <div class="feature-card" onclick="navigateTo('lab')" style="cursor:pointer"><div class="feature-icon">🧠</div><h3>AI Prediction</h3><p>ML models predict strength, thermal response, conductivity from inputs</p></div>
+        <div class="feature-card" onclick="navigateTo('simulation')" style="cursor:pointer"><div class="feature-icon">📈</div><h3>Real-time Simulation</h3><p>Live parameter sweeps with interactive visualizations</p></div>
+        <div class="feature-card" onclick="navigateTo('compare')" style="cursor:pointer"><div class="feature-icon">🏆</div><h3>Ranking Engine</h3><p>Compare &amp; rank materials by any property</p></div>
+        <div class="feature-card" onclick="navigateTo('sustainability')" style="cursor:pointer"><div class="feature-icon">🌿</div><h3>Sustainability</h3><p>Eco-friendliness and environmental impact analysis</p></div>
+        <div class="feature-card" onclick="navigateTo('chat')" style="cursor:pointer"><div class="feature-icon">💬</div><h3>AI Assistant</h3><p>Ask material science questions to the AI</p></div>
+        <div class="feature-card" onclick="navigateTo('demo')" style="cursor:pointer"><div class="feature-icon">🔬</div><h3>Virtual Lab</h3><p>Digital twin demos with LED glow and virtual instruments</p></div>
+      </div>
+    </div>
+
+    <!-- MATERIAL LAB PAGE -->
+    <div class="page" id="page-lab">
+      <h2 class="section-title">🧪 Material Design Lab</h2>
+      <p class="section-sub">Configure material parameters, run AI predictions, and analyze results — all in one place.</p>
+      <div class="lab-layout">
+        <div class="lab-panel">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Material Configuration</div><span class="badge badge-blue">Input</span></div>
+            <div class="form-group">
+              <label class="form-label">Material Type</label>
+              <select class="form-select" id="mat-type">
+                <option value="SMA">Shape Memory Alloy (SMA)</option>
+                <option value="Piezoelectric">Piezoelectric</option>
+                <option value="Thermochromic">Thermochromic</option>
+                <option value="Composite">Composite</option>
+              </select>
+              <small class="helper-text">Determines property weight distribution in the prediction model</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Material Name</label>
+              <input class="form-input" id="mat-name" placeholder="e.g. NiTi-Alpha-7">
+              <small class="helper-text">A unique identifier for this experiment</small>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label">🌡️ Temperature Response</span><span class="slider-value" id="val-temp">50</span></div>
+              <input type="range" id="sl-temp" min="0" max="100" value="50" oninput="updateSliderWithInteractions('temp',this.value)">
+              <small class="helper-text">Sensitivity to thermal stimuli (higher = more responsive)</small>
+              <div class="interaction-badge" id="interact-temp"></div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label">⚖️ Density</span><span class="slider-value" id="val-density">50</span></div>
+              <input type="range" id="sl-density" min="0" max="100" value="50" oninput="updateSliderWithInteractions('density',this.value)">
+              <small class="helper-text">Mass per unit volume — affects weight and eco-score</small>
+              <div class="interaction-badge" id="interact-density"></div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label">🔧 Elasticity</span><span class="slider-value" id="val-elasticity">50</span></div>
+              <input type="range" id="sl-elasticity" min="0" max="100" value="50" oninput="updateSliderWithInteractions('elasticity',this.value)">
+              <small class="helper-text">Ability to deform and recover — key for SMAs</small>
+              <div class="interaction-badge" id="interact-elasticity"></div>
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label">⚡ Conductivity</span><span class="slider-value" id="val-conductivity">50</span></div>
+              <input type="range" id="sl-conductivity" min="0" max="100" value="50" oninput="updateSliderWithInteractions('conductivity',this.value)">
+              <small class="helper-text">Electrical/thermal energy transfer capacity</small>
+              <div class="interaction-badge" id="interact-conductivity"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Crystal Structure</label>
+              <select class="form-select" id="mat-crystal">
+                <option value="FCC">FCC — Face Centered Cubic</option>
+                <option value="BCC">BCC — Body Centered Cubic</option>
+                <option value="HCP">HCP — Hexagonal Close Packed</option>
+                <option value="Amorphous">Amorphous</option>
+              </select>
+              <small class="helper-text">Atomic arrangement — affects strength and ductility bonuses</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes (optional)</label>
+              <textarea class="form-textarea" id="mat-notes" placeholder="Add experiment notes..." rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🎲 Quick Generate</label>
+              <div style="display:flex;gap:0.5rem">
+                <select class="form-select" id="gen-goal" style="flex:1">
+                  <option value="high_strength">High Strength</option>
+                  <option value="high_conductivity">High Conductivity</option>
+                  <option value="high_thermal">High Thermal Response</option>
+                  <option value="eco_friendly">Eco-Friendly</option>
+                  <option value="balanced">Balanced</option>
+                </select>
+                <button class="btn btn-sm btn-gold" onclick="generateMaterial()">🎲 Fill</button>
+              </div>
+              <small class="helper-text">Auto-fills optimized parameters for your chosen goal</small>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:0.75rem;padding:0.75rem" onclick="runPrediction()">🧠 Run AI Prediction</button>
+          </div>
+        </div>
+
+        <div>
+          <!-- Empty State -->
+          <div id="lab-empty" class="card">
+            <div class="result-empty">
+              <div class="empty-icon animate-float">🔬</div>
+              <h3 style="color:var(--text-muted)">Ready to Predict</h3>
+              <p class="text-muted" style="font-size:0.85rem;margin-top:0.5rem;max-width:350px;text-align:center;line-height:1.6">Configure parameters on the left, or click <strong>🎲 Fill</strong> to auto-generate, then hit <strong>Run AI Prediction</strong></p>
+            </div>
+          </div>
+          <!-- Loading -->
+          <div id="lab-loading" class="card" style="display:none">
+            <div class="result-loading">
+              <div class="spinner" style="margin-bottom:1rem"></div>
+              <p class="text-muted">Running AI model...</p>
+            </div>
+          </div>
+          <!-- Results with Tabs -->
+          <div id="lab-results" style="display:none">
+            <div class="card mb-3">
+              <div class="card-header"><div class="card-title">Prediction Results</div><div class="flex-row"><button class="btn btn-sm btn-teal" onclick="saveMaterial()">💾 Save Material</button><button class="btn btn-sm btn-secondary" onclick="addToCompare()">⚖️ Add to Compare</button></div></div>
+              <!-- Result Tabs -->
+              <div class="result-tabs">
+                <button class="result-tab active" onclick="switchResultTab('overview')">Overview</button>
+                <button class="result-tab" onclick="switchResultTab('charts')">Charts</button>
+                <button class="result-tab" onclick="switchResultTab('analysis')">Analysis</button>
+                <button class="result-tab" onclick="switchResultTab('insights')">AI Insights</button>
+              </div>
+              <!-- Tab: Overview -->
+              <div class="result-tab-content active" id="rtab-overview">
+                <div style="display:flex;gap:2rem;align-items:flex-start">
+                  <div>
+                    <div class="score-gauge" id="score-gauge"><div class="score-ring"></div><div style="text-align:center"><div class="score-num" id="smart-score">0</div><div class="score-label">Smart Score</div></div></div>
+                    <div style="display:flex;gap:1rem;justify-content:center">
+                      <div style="text-align:center"><div class="text-teal" style="font-weight:700" id="eco-score">0</div><div style="font-size:0.65rem;color:var(--text-muted)">Eco Score</div></div>
+                      <div style="text-align:center"><div class="text-gold" style="font-weight:700" id="confidence">0%</div><div style="font-size:0.65rem;color:var(--text-muted)">Confidence</div></div>
+                    </div>
+                  </div>
+                  <div style="flex:1">
+                    <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Strength</span><span class="prop-bar-val" id="res-strength">0</span></div><div class="prop-bar-track"><div class="prop-bar-fill" id="bar-strength" style="background:var(--blue)"></div></div></div>
+                    <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Thermal Stability</span><span class="prop-bar-val" id="res-thermal">0</span></div><div class="prop-bar-track"><div class="prop-bar-fill" id="bar-thermal" style="background:var(--gold)"></div></div></div>
+                    <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Conductivity</span><span class="prop-bar-val" id="res-cond">0</span></div><div class="prop-bar-track"><div class="prop-bar-fill" id="bar-cond" style="background:var(--purple)"></div></div></div>
+                    <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Durability</span><span class="prop-bar-val" id="res-durability">0</span></div><div class="prop-bar-track"><div class="prop-bar-fill" id="bar-durability" style="background:var(--teal)"></div></div></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Tab: Charts -->
+              <div class="result-tab-content" id="rtab-charts">
+                <div class="card-title mb-2">📈 Live Simulation Response</div>
+                <p class="helper-text" style="margin-bottom:1rem">Drag the sliders to see how environmental factors affect material behavior in real-time.</p>
+                <div class="grid-3" style="margin-bottom:1rem">
+                  <div class="slider-group"><div class="slider-header"><span class="slider-label">🔥 Heat</span><span class="slider-value" id="val-sim-heat">50</span></div><input type="range" id="sl-sim-heat" min="0" max="100" value="50" oninput="updateSim()"></div>
+                  <div class="slider-group"><div class="slider-header"><span class="slider-label">💨 Pressure</span><span class="slider-value" id="val-sim-pressure">50</span></div><input type="range" id="sl-sim-pressure" min="0" max="100" value="50" oninput="updateSim()"></div>
+                  <div class="slider-group"><div class="slider-header"><span class="slider-label">💡 Light</span><span class="slider-value" id="val-sim-light">50</span></div><input type="range" id="sl-sim-light" min="0" max="100" value="50" oninput="updateSim()"></div>
+                </div>
+                <div class="chart-wrap"><canvas id="sim-chart"></canvas></div>
+              </div>
+              <!-- Tab: Analysis -->
+              <div class="result-tab-content" id="rtab-analysis">
+                <div id="lab-analysis-breakdown" style="font-size:0.85rem;color:var(--text-muted);line-height:1.9"></div>
+              </div>
+              <!-- Tab: AI Insights -->
+              <div class="result-tab-content" id="rtab-insights">
+                <div id="ai-insights" style="font-size:0.85rem;color:var(--text-muted);line-height:1.9"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIMULATION PAGE -->
+    <div class="page" id="page-simulation">
+      <h2 class="section-title">🔬 Chemical Simulation Lab</h2>
+      <p class="section-sub">Run temperature, pressure, and phase transition simulations</p>
+      <div class="grid-2 mb-4">
+        <div class="card">
+          <div class="card-title mb-2">Temperature Sweep</div>
+          <div class="slider-group"><div class="slider-header"><span class="slider-label">Range (K)</span><span class="slider-value" id="val-temp-sweep">300-900</span></div><input type="range" id="sl-temp-sweep" min="100" max="1500" value="900" oninput="runTempSweep()"></div>
+          <div class="chart-wrap"><canvas id="temp-sweep-chart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title mb-2">Pressure Response</div>
+          <div class="slider-group"><div class="slider-header"><span class="slider-label">Pressure (MPa)</span><span class="slider-value" id="val-pressure-sweep">500</span></div><input type="range" id="sl-pressure-sweep" min="0" max="1000" value="500" oninput="runPressureSweep()"></div>
+          <div class="chart-wrap"><canvas id="pressure-sweep-chart"></canvas></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2">Phase Transition Map</div>
+        <p class="text-muted mb-2" style="font-size:0.8rem">Material phase behavior across temperature and pressure domains</p>
+        <div class="chart-wrap" style="height:320px"><canvas id="phase-chart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ANALYSIS PAGE -->
+    <div class="page" id="page-analysis">
+      <h2 class="section-title">📊 Material Analysis Lab</h2>
+      <p class="section-sub">Detailed property breakdown and comparative analysis</p>
+      <div id="analysis-empty" class="card"><div class="result-empty"><div class="empty-icon animate-float">📊</div><h3 style="color:var(--text-muted)">No Material Selected</h3><p class="text-muted" style="font-size:0.8rem;margin-top:0.5rem">Run a prediction in the Material Lab first, or select from saved materials</p></div></div>
+      <div id="analysis-content" style="display:none">
+        <div class="grid-4 mb-3" id="analysis-stats"></div>
+        <div class="grid-2 mb-3">
+          <div class="card"><div class="card-title mb-2">Property Distribution</div><div class="chart-wrap"><canvas id="analysis-bar-chart"></canvas></div></div>
+          <div class="card"><div class="card-title mb-2">Property Radar</div><div class="chart-wrap"><canvas id="analysis-radar-chart"></canvas></div></div>
+        </div>
+        <div class="card"><div class="card-title mb-2">Detailed Breakdown</div><div id="analysis-breakdown" style="font-size:0.83rem;color:var(--text-muted);line-height:1.8"></div></div>
+      </div>
+    </div>
+
+    <!-- COMPARE PAGE -->
+    <div class="page" id="page-compare">
+      <h2 class="section-title">⚖️ Compare &amp; Rank</h2>
+      <p class="section-sub">Build any two materials from scratch and compare them instantly, or pick from your saved library</p>
+
+      <!-- ===== QUICK EXPERIMENT ZONE ===== -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <div class="card-title">🧪 Quick Experiment Zone</div>
+          <button class="btn btn-sm btn-teal" onclick="runQuickCompare()">⚡ Compare Now</button>
+        </div>
+        <p class="helper-text mb-2">Configure two materials below and hit Compare — no need to save anything first</p>
+
+        <div class="qc-zone">
+          <!-- Material A -->
+          <div class="qc-material">
+            <div class="qc-label qc-label-a">Material A</div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select class="form-select" id="qc-type-a">
+                <option value="SMA">Shape Memory Alloy</option>
+                <option value="Piezoelectric">Piezoelectric</option>
+                <option value="Thermochromic">Thermochromic</option>
+                <option value="Composite">Composite</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Crystal</label>
+              <select class="form-select" id="qc-crystal-a">
+                <option value="FCC">FCC</option><option value="BCC">BCC</option>
+                <option value="HCP">HCP</option><option value="Amorphous">Amorphous</option>
+              </select>
+            </div>
+            <div class="qc-slider"><span>🌡️ Temp</span><input type="range" id="qc-temp-a" value="50" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>50</span></div>
+            <div class="qc-slider"><span>⚖️ Density</span><input type="range" id="qc-dens-a" value="50" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>50</span></div>
+            <div class="qc-slider"><span>🔧 Elastic</span><input type="range" id="qc-elas-a" value="50" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>50</span></div>
+            <div class="qc-slider"><span>⚡ Conduct</span><input type="range" id="qc-cond-a" value="50" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>50</span></div>
+          </div>
+
+          <!-- VS Badge -->
+          <div class="qc-vs">VS</div>
+
+          <!-- Material B -->
+          <div class="qc-material">
+            <div class="qc-label qc-label-b">Material B</div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select class="form-select" id="qc-type-b">
+                <option value="SMA">Shape Memory Alloy</option>
+                <option value="Piezoelectric" selected>Piezoelectric</option>
+                <option value="Thermochromic">Thermochromic</option>
+                <option value="Composite">Composite</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Crystal</label>
+              <select class="form-select" id="qc-crystal-b">
+                <option value="FCC">FCC</option><option value="BCC">BCC</option>
+                <option value="HCP" selected>HCP</option><option value="Amorphous">Amorphous</option>
+              </select>
+            </div>
+            <div class="qc-slider"><span>🌡️ Temp</span><input type="range" id="qc-temp-b" value="70" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>70</span></div>
+            <div class="qc-slider"><span>⚖️ Density</span><input type="range" id="qc-dens-b" value="35" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>35</span></div>
+            <div class="qc-slider"><span>🔧 Elastic</span><input type="range" id="qc-elas-b" value="55" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>55</span></div>
+            <div class="qc-slider"><span>⚡ Conduct</span><input type="range" id="qc-cond-b" value="80" min="0" max="100" oninput="this.nextElementSibling.textContent=this.value"><span>80</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Compare Results -->
+      <div id="qc-results" style="display:none" class="mb-3">
+        <div class="grid-2">
+          <div class="card"><div class="card-title mb-2">Radar Comparison</div><div class="chart-wrap" style="height:320px"><canvas id="qc-radar"></canvas></div></div>
+          <div class="card">
+            <div class="card-title mb-2">📊 Property Breakdown</div>
+            <div id="qc-breakdown"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <!-- ===== SAVED MATERIALS COMPARISON (existing) ===== -->
+      <h3 style="font-size:1.1rem;margin-bottom:0.5rem">📚 Saved Materials Library</h3>
+      <p class="helper-text mb-2">Or select from your previously saved materials to compare</p>
+      <div class="card mb-3">
+        <div class="card-header"><div class="card-title">Select Materials</div>
+          <div class="flex-row">
+            <select class="form-select" id="rank-goal" style="width:180px" onchange="updateRanking()">
+              <option value="overall">Overall</option><option value="strength">Strength</option><option value="thermal">Thermal</option><option value="conductivity">Conductivity</option><option value="eco">Eco-Friendly</option>
+            </select>
+          </div>
+        </div>
+        <div id="compare-grid" class="grid-4" style="margin-bottom:1rem"></div>
+        <div id="compare-empty" class="text-muted" style="text-align:center;padding:2rem;font-size:0.85rem">No saved materials yet. Design some in the Material Lab first.</div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-title mb-2">Radar Comparison</div><div class="chart-wrap" style="height:320px"><canvas id="compare-radar"></canvas></div></div>
+        <div class="card"><div class="card-title mb-2">🏆 Rankings</div><div id="rankings-table"></div></div>
+      </div>
+    </div>
+
+    <!-- SUSTAINABILITY PAGE -->
+    <div class="page" id="page-sustainability">
+      <h2 class="section-title">🌿 Sustainability Lab</h2>
+      <p class="section-sub">Environmental impact analysis and eco-scoring</p>
+      <div id="sustain-empty" class="card"><div class="result-empty"><div class="empty-icon animate-float">🌿</div><h3 style="color:var(--text-muted)">No Materials to Analyze</h3><p class="text-muted" style="font-size:0.8rem;margin-top:0.5rem">Save materials from the Lab to see sustainability analysis</p></div></div>
+      <div id="sustain-content" style="display:none">
+        <div class="grid-3 mb-3" id="sustain-cards"></div>
+        <div class="card"><div class="card-title mb-2">Environmental Impact Overview</div><div class="chart-wrap" style="height:300px"><canvas id="sustain-chart"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- AI CHAT PAGE -->
+    <div class="page" id="page-chat">
+      <h2 class="section-title">🤖 AI Research Assistant</h2>
+      <p class="section-sub">Ask questions about smart materials, get insights and recommendations</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg ai">👋 Hello! I'm the materiAI Research Assistant. Ask me anything about smart materials, property prediction, or material design.</div>
+          </div>
+          <div style="padding:0.75rem 1.5rem;border-top:1px solid var(--card-border);display:flex;gap:0.5rem;flex-wrap:wrap" id="chat-suggestions">
+            <button class="btn btn-sm btn-secondary" onclick="askSuggestion(this)">What are shape memory alloys?</button>
+            <button class="btn btn-sm btn-secondary" onclick="askSuggestion(this)">Compare piezoelectric vs thermochromic</button>
+            <button class="btn btn-sm btn-secondary" onclick="askSuggestion(this)">Best material for high temperature?</button>
+            <button class="btn btn-sm btn-secondary" onclick="askSuggestion(this)">Explain smart score calculation</button>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about smart materials..." onkeydown="if(event.key==='Enter')sendChat()">
+            <button class="btn btn-primary" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page" id="page-dashboard">
+      <h2 class="section-title">📋 Dashboard</h2>
+      <p class="section-sub">Overview of your research activity</p>
+      <div class="grid-4 mb-4" id="dash-stats"></div>
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-header"><div class="card-title">💾 Saved Materials</div><div class="flex-row"><button class="btn btn-sm btn-secondary" onclick="exportCSV()">📥 CSV</button><button class="btn btn-sm btn-secondary" onclick="exportPDF()">📄 PDF</button></div></div>
+          <div id="saved-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title mb-2">🏆 Leaderboard</div>
+          <div id="leaderboard"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title mb-2">📜 Recent Experiments</div>
+        <div id="recent-experiments"></div>
+      </div>
+    </div>
+
+    <!-- DEMO MODE PAGE -->
+    <div class="page" id="page-demo">
+      <h2 class="section-title">🔬 Virtual Research Lab</h2>
+      <p class="section-sub">Digital twin of real experiments — see what your eyes can't and what a multimeter can't measure</p>
+
+      <div class="card mb-3">
+        <div class="card-header">
+          <div class="card-title">Select Material Behavior</div>
+          <button class="btn btn-sm btn-teal" id="demo-save-btn" onclick="saveDemoExperiment()">💾 Save to History</button>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem">
+          <button class="btn btn-sm demo-type-btn active" data-demo="piezo" onclick="switchDemo('piezo')">⚡ Piezoelectric</button>
+          <button class="btn btn-sm demo-type-btn" data-demo="sma" onclick="switchDemo('sma')">🔩 Shape Memory Alloy</button>
+          <button class="btn btn-sm demo-type-btn" data-demo="thermo" onclick="switchDemo('thermo')">🌡️ Thermochromic</button>
+          <button class="btn btn-sm demo-type-btn" data-demo="electro" onclick="switchDemo('electro')">🔋 Electrochromic</button>
+          <button class="btn btn-sm demo-type-btn" data-demo="graphene" onclick="switchDemo('graphene')">⬡ Graphene</button>
+        </div>
+
+        <div class="grid-2" style="gap:2rem">
+          <!-- Input Side -->
+          <div>
+            <div class="card-title mb-2" id="demo-input-title">⚡ Input: Applied Pressure</div>
+            <p class="helper-text" style="margin-bottom:1rem" id="demo-input-desc">Increase pressure on the piezoelectric crystal to generate electrical output</p>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label" id="demo-slider-label">Applied Force</span><span class="slider-value" id="demo-slider-val">50</span></div>
+              <input type="range" id="demo-slider" min="0" max="100" value="50" oninput="updateDemo()">
+            </div>
+            <div class="slider-group">
+              <div class="slider-header"><span class="slider-label" id="demo-slider2-label">Frequency (Hz)</span><span class="slider-value" id="demo-slider2-val">50</span></div>
+              <input type="range" id="demo-slider2" min="0" max="100" value="50" oninput="updateDemo()">
+            </div>
+
+            <!-- LED Visualization -->
+            <div class="led-container" id="demo-led-container" style="margin-top:1.5rem">
+              <div class="led-bulb" id="demo-led"></div>
+              <div class="led-label" id="demo-led-label">LED Output</div>
+            </div>
+
+            <!-- Real-World Explanation -->
+            <div class="demo-explanation" id="demo-explanation">
+              <div class="demo-explain-title">📖 How It Works</div>
+              <p id="demo-explain-text">Applying mechanical pressure to piezoelectric crystals distorts their atomic lattice, creating a charge imbalance that generates electrical voltage. More pressure = more voltage.</p>
+            </div>
+          </div>
+
+          <!-- Output Side -->
+          <div>
+            <div class="card-title mb-2">📊 Real-Time Output</div>
+            <div class="demo-output-grid">
+              <div class="demo-output-card">
+                <div class="demo-output-label" id="demo-out1-label">Electrical Output</div>
+                <div class="demo-output-value" id="demo-out1-val">0</div>
+                <div class="demo-output-unit" id="demo-out1-unit">mV</div>
+                <div class="demo-signal-bars" id="demo-signal1"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="demo-output-card">
+                <div class="demo-output-label" id="demo-out2-label">Response Intensity</div>
+                <div class="demo-output-value" id="demo-out2-val">0</div>
+                <div class="demo-output-unit" id="demo-out2-unit">%</div>
+                <div class="demo-signal-bars" id="demo-signal2"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="demo-output-card">
+                <div class="demo-output-label" id="demo-out3-label">Efficiency</div>
+                <div class="demo-output-value" id="demo-out3-val">0</div>
+                <div class="demo-output-unit" id="demo-out3-unit">%</div>
+                <div class="demo-signal-bars" id="demo-signal3"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+
+            <!-- What Changed / Why -->
+            <div class="demo-causality" id="demo-causality">
+              <div class="demo-cause"><strong>📈 What changed:</strong> <span id="demo-what">—</span></div>
+              <div class="demo-effect"><strong>🔗 Why it changed:</strong> <span id="demo-why">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Twin Panel -->
+      <div class="card mb-3">
+        <div class="card-title mb-2">🔄 Digital Twin — Physical World ↔ AI Analysis</div>
+        <p class="helper-text mb-2">Left: what you see physically. Right: what materiAI reveals beyond physical measurement.</p>
+        <div class="dt-panel">
+          <div class="dt-side dt-physical">
+            <div class="dt-label">🔧 Physical World</div>
+            <div id="dt-physical-content">
+              <p style="font-size:0.82rem;color:var(--text-muted)">You press a piezo disc → LED glows</p>
+              <p style="font-size:0.82rem;color:var(--gold);margin-top:0.5rem"><strong>Multimeter reads:</strong> <span id="dt-voltage">0</span> mV</p>
+            </div>
+          </div>
+          <div class="dt-arrow">⟷</div>
+          <div class="dt-side dt-digital">
+            <div class="dt-label">🧠 materiAI Reveals</div>
+            <div id="dt-digital-content">
+              <p style="font-size:0.82rem;color:var(--text-muted)" id="dt-insight">Crystal lattice deformation at atomic level, charge displacement vectors, energy conversion efficiency, fatigue prediction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Virtual Instruments -->
+      <div class="card mb-3">
+        <div class="card-title mb-2">🧪 Virtual Scientific Instruments</div>
+        <p class="helper-text mb-2">Tools that go far beyond a multimeter — see internal structure, energy flow, and predictive behavior</p>
+        <div class="vi-grid">
+          <div class="vi-panel">
+            <div class="vi-title">🔍 Spectroscopy</div>
+            <div class="vi-chart"><canvas id="vi-spectro"></canvas></div>
+          </div>
+          <div class="vi-panel">
+            <div class="vi-title">🧲 Stress-Strain</div>
+            <div class="vi-chart"><canvas id="vi-stress"></canvas></div>
+          </div>
+          <div class="vi-panel">
+            <div class="vi-title">🌡️ Thermal Response</div>
+            <div class="thermal-strip"><div class="thermal-marker" id="vi-thermal-marker" style="left:50%"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.65rem;color:var(--text-dim);margin-top:0.25rem"><span>Cold</span><span>Hot</span></div>
+            <p style="font-size:0.72rem;color:var(--text-muted);margin-top:0.5rem" id="vi-thermal-text">Material at ambient temperature</p>
+          </div>
+          <div class="vi-panel">
+            <div class="vi-title">⚡ Electrical Analyzer</div>
+            <div class="vi-chart"><canvas id="vi-electrical"></canvas></div>
+          </div>
+          <div class="vi-panel">
+            <div class="vi-title">⚛️ Atomic Structure</div>
+            <div id="vi-atomic" style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:0.5rem">
+            </div>
+            <p style="font-size:0.72rem;color:var(--text-muted);margin-top:0.5rem" id="vi-atomic-text">Crystal lattice at rest</p>
+          </div>
+          <div class="vi-panel">
+            <div class="vi-title">☢️ Radiation Panel</div>
+            <div style="text-align:center;padding:0.5rem">
+              <div style="font-size:1.8rem;font-weight:800;font-family:'Syne'" id="vi-rad-level">SAFE</div>
+              <div style="font-size:0.72rem;color:var(--text-dim)" id="vi-rad-text">No radiation interaction detected</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo Chart -->
+      <div class="card">
+        <div class="card-title mb-2">📈 Cause → Effect Visualization</div>
+        <p class="helper-text mb-2">Move the sliders above and watch how input changes drive output responses in real-time</p>
+        <div class="chart-wrap" style="height:300px"><canvas id="demo-chart"></canvas></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Toolkit Modal -->
+<div class="modal-overlay" id="toolkit-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🧰 Scientist Toolkit</h3><button class="modal-close" onclick="closeModal('toolkit-modal')">&times;</button></div>
+    <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem">
+      <button class="btn btn-sm btn-secondary" onclick="showTool('converter')" id="tool-tab-converter" style="background:rgba(79,142,247,0.15)">Unit Converter</button>
+      <button class="btn btn-sm btn-secondary" onclick="showTool('ptable')" id="tool-tab-ptable">Periodic Table</button>
+      <button class="btn btn-sm btn-secondary" onclick="showTool('logger')" id="tool-tab-logger">Data Logger</button>
+    </div>
+    <div id="tool-converter">
+      <div class="grid-2" style="gap:1rem">
+        <div class="form-group"><label class="form-label">Category</label><select class="form-select" id="conv-cat" onchange="updateConvUnits()"><option value="length">Length</option><option value="mass">Mass</option><option value="temperature">Temperature</option><option value="pressure">Pressure</option></select></div>
+        <div></div>
+        <div class="form-group"><label class="form-label">From</label><div class="flex-row"><input class="form-input" id="conv-from-val" type="number" value="1" oninput="convert()"><select class="form-select" id="conv-from-unit" onchange="convert()"></select></div></div>
+        <div class="form-group"><label class="form-label">To</label><div class="flex-row"><input class="form-input" id="conv-to-val" readonly><select class="form-select" id="conv-to-unit" onchange="convert()"></select></div></div>
+      </div>
+    </div>
+    <div id="tool-ptable" style="display:none"><div class="periodic-grid" id="periodic-grid"></div></div>
+    <div id="tool-logger" style="display:none">
+      <div class="form-group"><label class="form-label">Log Entry</label><textarea class="form-textarea" id="log-entry" rows="4" placeholder="Record observations..."></textarea></div>
+      <button class="btn btn-sm btn-primary" onclick="addLog()">Add Entry</button>
+      <div id="log-list" style="margin-top:1rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Experiment History Modal -->
+<div class="modal-overlay" id="experiments-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>📜 Experiment History</h3><button class="modal-close" onclick="closeModal('experiments-modal')">&times;</button></div>
+    <div id="exp-history-list"></div>
+  </div>
+</div>
+
+<script>
+// ---- Material Database (12 materials, 3 categories) ----
+const MATERIAL_DB = {
+  // === SMART MATERIALS ===
+  Piezoelectric: { cat: 'Smart', icon: '⚡', color: '#7c6cfc', desc: 'Generates electricity under mechanical stress via crystal lattice deformation', apps: 'Sensors, energy harvesting, igniters, ultrasound', weights: { strength: 0.15, elasticity: 0.25, thermal: 0.10, conductivity: 0.35, density: 0.15 } },
+  SMA: { cat: 'Smart', icon: '🔩', color: '#4a9df8', desc: 'Returns to memorized shape when heated past transition temperature', apps: 'Medical stents, actuators, aerospace couplings, eyeglass frames', weights: { strength: 0.30, elasticity: 0.30, thermal: 0.20, conductivity: 0.05, density: 0.15 } },
+  Thermochromic: { cat: 'Smart', icon: '🌡️', color: '#e8b84a', desc: 'Changes color reversibly with temperature shifts', apps: 'Mood rings, smart windows, food safety labels, fever strips', weights: { strength: 0.10, elasticity: 0.10, thermal: 0.45, conductivity: 0.10, density: 0.25 } },
+  Electrochromic: { cat: 'Smart', icon: '🔋', color: '#00d4aa', desc: 'Changes color when electrical voltage is applied', apps: 'Smart glass, auto-dimming mirrors, e-paper displays', weights: { strength: 0.10, elasticity: 0.15, thermal: 0.15, conductivity: 0.40, density: 0.20 } },
+
+  // === ADVANCED MATERIALS ===
+  Aerogel: { cat: 'Advanced', icon: '☁️', color: '#87ceeb', desc: 'Ultra-light solid with 99.8% air, exceptional thermal insulation', apps: 'Space insulation, oil spill cleanup, building insulation', weights: { strength: 0.05, elasticity: 0.10, thermal: 0.45, conductivity: 0.05, density: 0.35 } },
+  Graphene: { cat: 'Advanced', icon: '⬡', color: '#a0a0a0', desc: 'Single-atom carbon sheet — strongest known material with extreme conductivity', apps: 'Flexible electronics, batteries, water filtration, sensors', weights: { strength: 0.25, elasticity: 0.15, thermal: 0.15, conductivity: 0.35, density: 0.10 } },
+  CarbonNanotube: { cat: 'Advanced', icon: '🧬', color: '#2dd4bf', desc: 'Cylindrical carbon nanostructures with extraordinary strength-to-weight ratio', apps: 'Composites, electronics, drug delivery, space elevator cables', weights: { strength: 0.35, elasticity: 0.20, thermal: 0.10, conductivity: 0.25, density: 0.10 } },
+  Metamaterial: { cat: 'Advanced', icon: '🔮', color: '#c084fc', desc: 'Engineered structures with properties not found in nature (negative refraction, cloaking)', apps: 'Invisibility cloaking, super-lenses, seismic protection, antennas', weights: { strength: 0.15, elasticity: 0.20, thermal: 0.15, conductivity: 0.30, density: 0.20 } },
+
+  // === STRUCTURAL MATERIALS ===
+  SteelAlloy: { cat: 'Structural', icon: '🏗️', color: '#94a3b8', desc: 'Iron-carbon alloy with added elements for enhanced mechanical properties', apps: 'Construction, automotive, bridges, tools, pipelines', weights: { strength: 0.40, elasticity: 0.15, thermal: 0.15, conductivity: 0.10, density: 0.20 } },
+  Composite: { cat: 'Structural', icon: '🧱', color: '#f59e0b', desc: 'Two or more materials combined to achieve superior combined properties', apps: 'Aircraft, sports equipment, wind turbines, bulletproof vests', weights: { strength: 0.25, elasticity: 0.25, thermal: 0.15, conductivity: 0.10, density: 0.25 } },
+  Ceramic: { cat: 'Structural', icon: '🏺', color: '#fb923c', desc: 'Inorganic, non-metallic solids with high hardness and thermal resistance', apps: 'Engine parts, armor, dental implants, electronics substrates', weights: { strength: 0.30, elasticity: 0.05, thermal: 0.35, conductivity: 0.10, density: 0.20 } },
+  TitaniumAlloy: { cat: 'Structural', icon: '✈️', color: '#60a5fa', desc: 'Lightweight, corrosion-resistant metal alloy with excellent strength-to-weight ratio', apps: 'Aerospace, medical implants, marine, racing, prosthetics', weights: { strength: 0.35, elasticity: 0.15, thermal: 0.15, conductivity: 0.10, density: 0.25 } }
+};
+
+// ---- State ----
+const STATE = {
+  currentPage: 'home',
+  activeMaterial: localStorage.getItem('materiAI_active') || 'Piezoelectric',
+  lastResult: null,
+  savedMaterials: JSON.parse(localStorage.getItem('materiAI_saved') || '[]'),
+  experiments: JSON.parse(localStorage.getItem('materiAI_experiments') || '[]'),
+  compareList: JSON.parse(localStorage.getItem('materiAI_compare') || '[]'),
+  chatHistory: JSON.parse(localStorage.getItem('materiAI_chat') || '[]'),
+  logs: JSON.parse(localStorage.getItem('materiAI_logs') || '[]'),
+  charts: {}
+};
+
+function saveState() {
+  localStorage.setItem('materiAI_saved', JSON.stringify(STATE.savedMaterials));
+  localStorage.setItem('materiAI_experiments', JSON.stringify(STATE.experiments));
+  localStorage.setItem('materiAI_compare', JSON.stringify(STATE.compareList));
+  localStorage.setItem('materiAI_chat', JSON.stringify(STATE.chatHistory));
+  localStorage.setItem('materiAI_logs', JSON.stringify(STATE.logs));
+  localStorage.setItem('materiAI_active', STATE.activeMaterial);
+}
+
+// ---- Global Material Context ----
+function setActiveMaterial(matKey) {
+  STATE.activeMaterial = matKey;
+  saveState();
+  updateMaterialBadge();
+  // Update mat-type selector if on lab page
+  const sel = document.getElementById('mat-type');
+  if (sel) {
+    // Map DB keys to select option values
+    const map = { SMA: 'SMA', Piezoelectric: 'Piezoelectric', Thermochromic: 'Thermochromic', Composite: 'Composite', Electrochromic: 'Piezoelectric', Aerogel: 'Composite', Graphene: 'Composite', CarbonNanotube: 'Composite', Metamaterial: 'Composite', SteelAlloy: 'SMA', Ceramic: 'Thermochromic', TitaniumAlloy: 'SMA' };
+    sel.value = map[matKey] || 'Composite';
+  }
+  toast(`Active material: ${MATERIAL_DB[matKey]?.icon || ''} ${matKey}`, 'success');
+}
+
+function updateMaterialBadge() {
+  const badge = document.getElementById('active-mat-badge');
+  const mat = MATERIAL_DB[STATE.activeMaterial];
+  if (badge && mat) {
+    badge.innerHTML = `${mat.icon} <strong>${STATE.activeMaterial}</strong> <span style="color:var(--text-dim);font-size:0.7rem">${mat.cat}</span>`;
+    badge.style.borderColor = mat.color;
+  }
+  // Update home active display
+  const homeActive = document.getElementById('home-active-material');
+  if (homeActive && mat) {
+    homeActive.innerHTML = `Currently studying: <strong style="color:${mat.color}">${mat.icon} ${STATE.activeMaterial}</strong>`;
+  }
+}
+
+// ---- Navigation ----
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  const nav = document.querySelector(`.nav-item[data-page="${page}"]`);
+  if (nav) nav.classList.add('active');
+  STATE.currentPage = page;
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'compare') renderCompare();
+  if (page === 'sustainability') renderSustainability();
+  if (page === 'simulation') initSimulationPage();
+  if (page === 'home') updateHomeStats();
+  if (page === 'analysis' && STATE.lastResult) renderAnalysis(STATE.lastResult);
+  if (page === 'demo') initDemoPage();
+}
+
+// ---- Toast ----
+function toast(msg, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = (type === 'success' ? '✅ ' : type === 'error' ? '❌ ' : 'ℹ️ ') + msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ---- Modal ----
+function openToolkit() { document.getElementById('toolkit-modal').classList.add('active'); updateConvUnits(); }
+function openExperiments() { document.getElementById('experiments-modal').classList.add('active'); renderExpHistory(); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+// ---- Slider Update ----
+function updateSlider(name, val) {
+  document.getElementById('val-' + name).textContent = val;
+}
+
+// ---- Property Interaction System ----
+const PROPERTY_INTERACTIONS = {
+  temp: {
+    conductivity: { factor: 0.15, direction: '+', reason: 'Higher temperature increases electron mobility, boosting conductivity' },
+    density: { factor: -0.05, direction: '−', reason: 'Thermal expansion slightly reduces effective density' },
+    elasticity: { factor: -0.08, direction: '−', reason: 'Heat softens atomic bonds, reducing elastic recovery' }
+  },
+  density: {
+    temp: { factor: -0.1, direction: '−', reason: 'Denser materials have higher thermal mass, slowing thermal response' },
+    elasticity: { factor: 0.12, direction: '+', reason: 'Higher density materials often have more tightly packed atoms, improving stiffness' },
+    conductivity: { factor: 0.06, direction: '+', reason: 'Denser lattice can improve electron pathways' }
+  },
+  elasticity: {
+    temp: { factor: 0.05, direction: '+', reason: 'More elastic materials store/release energy, affecting thermal behavior' },
+    conductivity: { factor: -0.04, direction: '−', reason: 'Elastic deformation can scatter charge carriers, slightly reducing conductivity' },
+    density: { factor: 0.03, direction: '+', reason: 'Higher elasticity often correlates with denser crystalline structures' }
+  },
+  conductivity: {
+    temp: { factor: 0.1, direction: '+', reason: 'Conductive materials facilitate faster heat transfer' },
+    elasticity: { factor: -0.06, direction: '−', reason: 'High conductivity materials (metals) tend to be less elastically recoverable' },
+    density: { factor: 0.04, direction: '+', reason: 'Good conductors are typically denser metallic elements' }
+  }
+};
+
+let interactionTimeout = null;
+
+function updateSliderWithInteractions(name, val) {
+  updateSlider(name, val);
+
+  // Clear all interaction badges
+  ['temp', 'density', 'elasticity', 'conductivity'].forEach(k => {
+    const badge = document.getElementById('interact-' + k);
+    if (badge) { badge.classList.remove('visible'); badge.textContent = ''; }
+  });
+
+  // Show interaction effects
+  const interactions = PROPERTY_INTERACTIONS[name];
+  if (!interactions) return;
+
+  clearTimeout(interactionTimeout);
+
+  Object.entries(interactions).forEach(([target, info]) => {
+    const badge = document.getElementById('interact-' + target);
+    if (badge) {
+      const impact = Math.round(Math.abs(info.factor * val));
+      badge.textContent = `${info.direction === '+' ? '↑' : '↓'} ${info.reason}`;
+      badge.classList.add('visible');
+      badge.style.color = info.direction === '+' ? 'var(--teal)' : 'var(--gold)';
+    }
+  });
+
+  // Auto-hide after 3 seconds
+  interactionTimeout = setTimeout(() => {
+    ['temp', 'density', 'elasticity', 'conductivity'].forEach(k => {
+      const badge = document.getElementById('interact-' + k);
+      if (badge) badge.classList.remove('visible');
+    });
+  }, 3000);
+}
+
+// ---- Result Tabs ----
+function switchResultTab(tabName) {
+  document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.result-tab-content').forEach(c => c.classList.remove('active'));
+  const tab = document.querySelector(`.result-tab[onclick*="'${tabName}'"]`);
+  const content = document.getElementById('rtab-' + tabName);
+  if (tab) tab.classList.add('active');
+  if (content) content.classList.add('active');
+  // Re-init charts when switching to Charts tab
+  if (tabName === 'charts' && STATE.lastResult) {
+    setTimeout(() => initSimChart(), 100);
+  }
+}
+
+// ---- AI Prediction Engine ----
+const WEIGHTS = {
+  SMA:          { strength: 0.35, elasticity: 0.25, thermal: 0.20, conductivity: 0.15, density: 0.05 },
+  Piezoelectric:{ strength: 0.15, elasticity: 0.15, thermal: 0.15, conductivity: 0.40, density: 0.15 },
+  Thermochromic:{ strength: 0.15, elasticity: 0.15, thermal: 0.40, conductivity: 0.15, density: 0.15 },
+  Composite:    { strength: 0.22, elasticity: 0.22, thermal: 0.22, conductivity: 0.22, density: 0.12 }
+};
+
+const CRYSTAL_BONUS = { FCC: 5, BCC: 3, HCP: 7, Amorphous: -2 };
+
+function predict(type, temp, density, elasticity, conductivity, crystal) {
+  const w = WEIGHTS[type] || WEIGHTS.Composite;
+  const cb = CRYSTAL_BONUS[crystal] || 0;
+  const noise = () => (Math.random() - 0.5) * 6;
+
+  const strength = Math.min(100, Math.max(0,
+    w.strength * 100 + (elasticity * 0.4) + (density * 0.3) - (temp * 0.1) + cb + noise()));
+  const thermal = Math.min(100, Math.max(0,
+    w.thermal * 100 + (temp * 0.5) + (density * 0.15) - (conductivity * 0.05) + cb + noise()));
+  const cond = Math.min(100, Math.max(0,
+    w.conductivity * 100 + (conductivity * 0.5) + (temp * 0.1) - (density * 0.05) + cb + noise()));
+  const durability = Math.min(100, Math.max(0,
+    (strength * 0.4) + (elasticity * 0.3) + (density * 0.2) + cb + noise()));
+
+  const smartScore = Math.round(
+    w.strength * strength + w.elasticity * elasticity +
+    w.thermal * thermal + w.conductivity * cond + w.density * (100 - density * 0.5)
+  );
+
+  const ecoScore = Math.round(Math.max(10, Math.min(100,
+    80 - (density * 0.3) - (temp * 0.1) + (type === 'Composite' ? 10 : 0) + noise())));
+  const confidence = Math.round(Math.min(99, 75 + Math.random() * 20));
+
+  return {
+    strength: Math.round(strength),
+    thermal: Math.round(thermal),
+    conductivity: Math.round(cond),
+    durability: Math.round(durability),
+    smartScore: Math.min(100, Math.max(0, smartScore)),
+    ecoScore, confidence
+  };
+}
+
+function generateInsights(type, results) {
+  const insights = [];
+
+  // Overall assessment
+  if (results.smartScore >= 75) insights.push('⭐ <strong>Excellent performance!</strong> This material scores high across multiple properties — ready for real-world testing.');
+  else if (results.smartScore >= 50) insights.push('📊 <strong>Solid performance.</strong> Good potential but could be improved by tweaking 1-2 key parameters.');
+  else insights.push('⚠️ <strong>Needs improvement.</strong> Try adjusting the sliders — small input changes can significantly affect output properties.');
+
+  // Cause-effect insights based on material type
+  if (type === 'SMA') {
+    if (results.strength > 70) insights.push('🔩 <strong>Why strength is high:</strong> Shape Memory Alloys store energy in their crystal structure. High elasticity helps the material recover from deformation → structural strength.');
+    if (results.durability > 70) insights.push('🛡️ <strong>Cause → Effect:</strong> High elasticity + moderate density → the material absorbs repeated stress without permanent damage.');
+  }
+  if (type === 'Piezoelectric') {
+    if (results.conductivity > 70) insights.push('⚡ <strong>Why conductivity matters:</strong> Piezo materials convert pressure into electricity. Higher conductivity = charge flows more efficiently → more usable electrical output.');
+    else insights.push('💡 <strong>Tip:</strong> Increase the conductivity slider to boost electrical output. In piezo materials, conductivity controls how much charge reaches the output.');
+  }
+  if (type === 'Thermochromic') {
+    if (results.thermal > 70) insights.push('🌡️ <strong>Cause → Effect:</strong> High temperature response means color changes at lower thresholds → useful for early-warning thermal indicators.');
+    else insights.push('💡 <strong>Tip:</strong> Raise temperature response. Thermochromic materials need high thermal sensitivity for color-change.');
+  }
+
+  if (results.ecoScore >= 70) insights.push('🌿 <strong>Why eco score is good:</strong> Lower density = less transport energy, balanced parameters = less manufacturing waste.');
+  
+  insights.push(`📈 <strong>Confidence: ${results.confidence}%</strong> — higher confidence means this parameter combination is well within the model's training range.`);
+  return insights;
+}
+
+// ---- Run Prediction ----
+function runPrediction() {
+  const type = document.getElementById('mat-type').value;
+  const name = document.getElementById('mat-name').value || `${type}-${Date.now().toString(36).slice(-4)}`;
+  const temp = +document.getElementById('sl-temp').value;
+  const density = +document.getElementById('sl-density').value;
+  const elasticity = +document.getElementById('sl-elasticity').value;
+  const conductivity = +document.getElementById('sl-conductivity').value;
+  const crystal = document.getElementById('mat-crystal').value;
+  const notes = document.getElementById('mat-notes').value;
+
+  // Show loading
+  document.getElementById('lab-empty').style.display = 'none';
+  document.getElementById('lab-results').style.display = 'none';
+  document.getElementById('lab-loading').style.display = 'block';
+
+  setTimeout(() => {
+    const results = predict(type, temp, density, elasticity, conductivity, crystal);
+    const insights = generateInsights(type, results);
+
+    STATE.lastResult = { type, name, inputs: { temp, density, elasticity, conductivity, crystal, notes }, results, insights, timestamp: new Date().toISOString() };
+
+    // Save experiment
+    STATE.experiments.unshift({ ...STATE.lastResult, id: Date.now().toString(36) });
+    if (STATE.experiments.length > 50) STATE.experiments.pop();
+    saveState();
+
+    // Show results
+    document.getElementById('lab-loading').style.display = 'none';
+    document.getElementById('lab-results').style.display = 'block';
+
+    // Animate score
+    animateNumber('smart-score', results.smartScore);
+    animateNumber('eco-score', results.ecoScore);
+    document.getElementById('confidence').textContent = results.confidence + '%';
+
+    // Color the gauge
+    const gauge = document.getElementById('score-gauge');
+    const hue = results.smartScore > 70 ? '150' : results.smartScore > 40 ? '45' : '0';
+    gauge.style.background = `conic-gradient(from 0deg, hsla(${hue},80%,50%,0.2) ${results.smartScore * 3.6}deg, transparent 0)`;
+
+    // Animate bars
+    setTimeout(() => {
+      setBar('bar-strength', 'res-strength', results.strength);
+      setBar('bar-thermal', 'res-thermal', results.thermal);
+      setBar('bar-cond', 'res-cond', results.conductivity);
+      setBar('bar-durability', 'res-durability', results.durability);
+    }, 100);
+
+    // Insights
+    document.getElementById('ai-insights').innerHTML = insights.map(i => `<div style="margin-bottom:0.5rem">${i}</div>`).join('');
+
+    // Analysis breakdown
+    const analysisEl = document.getElementById('lab-analysis-breakdown');
+    if (analysisEl) {
+      analysisEl.innerHTML = `
+        <p>📌 <strong>${STATE.lastResult.name}</strong> (${type}) — Crystal: ${crystal}</p>
+        <p>🔩 <strong>Strength ${results.strength}/100</strong> — ${results.strength > 70 ? 'Excellent load-bearing capability. Suitable for structural applications.' : results.strength > 40 ? 'Moderate structural performance. Consider increasing elasticity.' : 'Low strength — reinforcement or different crystal structure recommended.'}</p>
+        <p>🌡️ <strong>Thermal Stability ${results.thermal}/100</strong> — ${results.thermal > 70 ? 'High thermal stability under extreme conditions.' : results.thermal > 40 ? 'Moderate thermal response. Adequate for standard environments.' : 'Low thermal stability — may degrade at high temperatures.'}</p>
+        <p>⚡ <strong>Conductivity ${results.conductivity}/100</strong> — ${results.conductivity > 70 ? 'Excellent for energy transfer and sensor applications.' : results.conductivity > 40 ? 'Standard conductivity. Suitable for general use.' : 'Low conductivity — not ideal for electrical applications.'}</p>
+        <p>🛡️ <strong>Durability ${results.durability}/100</strong> — ${results.durability > 70 ? 'Long lifecycle expected under cyclic loading.' : results.durability > 40 ? 'Moderate durability. Monitor for fatigue over time.' : 'Low durability — short operational lifespan likely.'}</p>
+        <p>🌿 <strong>Eco Score ${results.ecoScore}/100</strong> — ${results.ecoScore > 70 ? 'Environmentally sustainable composition.' : results.ecoScore > 40 ? 'Moderate environmental impact.' : 'High environmental footprint — consider greener alternatives.'}</p>
+        <p>📊 <strong>Overall Smart Score: ${results.smartScore}</strong> — weighted by ${type} material priorities</p>
+      `;
+    }
+
+    // Init simulation chart
+    initSimChart();
+    updateHomeStats();
+    toast('Prediction complete!', 'success');
+  }, 1200);
+}
+
+function setBar(barId, valId, value) {
+  document.getElementById(barId).style.width = value + '%';
+  document.getElementById(valId).textContent = value;
+}
+
+function animateNumber(elId, target) {
+  const el = document.getElementById(elId);
+  let current = 0;
+  const step = Math.ceil(target / 30);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+// ---- Simulation Chart ----
+function initSimChart() {
+  if (STATE.charts.sim) STATE.charts.sim.destroy();
+  const ctx = document.getElementById('sim-chart').getContext('2d');
+  STATE.charts.sim = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: Array.from({length: 20}, (_, i) => i * 5 + '%'),
+      datasets: [
+        { label: 'Strength', data: genSimData(20), borderColor: '#4f8ef7', backgroundColor: 'rgba(79,142,247,0.1)', fill: true, tension: 0.4 },
+        { label: 'Thermal', data: genSimData(20), borderColor: '#f5a623', backgroundColor: 'rgba(245,166,35,0.1)', fill: true, tension: 0.4 },
+        { label: 'Conductivity', data: genSimData(20), borderColor: '#7c5cfc', backgroundColor: 'rgba(124,92,252,0.1)', fill: true, tension: 0.4 }
+      ]
+    },
+    options: chartOpts('Response vs Stimulus')
+  });
+}
+
+function genSimData(n) {
+  if (!STATE.lastResult) return Array(n).fill(50);
+  const r = STATE.lastResult.results;
+  return Array.from({length: n}, (_, i) => {
+    const x = i / n;
+    return Math.round(r.strength * (0.3 + 0.7 * Math.sin(x * Math.PI)) + (Math.random() - 0.5) * 10);
+  });
+}
+
+function updateSim() {
+  ['sim-heat', 'sim-pressure', 'sim-light'].forEach(id => {
+    document.getElementById('val-' + id).textContent = document.getElementById('sl-' + id).value;
+  });
+  if (STATE.charts.sim && STATE.lastResult) {
+    const heat = +document.getElementById('sl-sim-heat').value;
+    const pressure = +document.getElementById('sl-sim-pressure').value;
+    const light = +document.getElementById('sl-sim-light').value;
+    const r = STATE.lastResult.results;
+    STATE.charts.sim.data.datasets[0].data = Array.from({length: 20}, (_, i) =>
+      Math.round(r.strength * (0.5 + heat / 200) * Math.sin((i / 20) * Math.PI) + (Math.random() - 0.5) * 5));
+    STATE.charts.sim.data.datasets[1].data = Array.from({length: 20}, (_, i) =>
+      Math.round(r.thermal * (0.5 + pressure / 200) * Math.cos((i / 20) * Math.PI * 0.8) + 30 + (Math.random() - 0.5) * 5));
+    STATE.charts.sim.data.datasets[2].data = Array.from({length: 20}, (_, i) =>
+      Math.round(r.conductivity * (0.5 + light / 200) * (0.5 + Math.sin((i / 10) * Math.PI) * 0.5) + (Math.random() - 0.5) * 5));
+    STATE.charts.sim.update('none');
+  }
+}
+
+// ---- Chart Options Helper ----
+function chartOpts(title) {
+  return {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#6b7fa3', font: { family: 'DM Sans', size: 11 } } },
+      title: { display: false }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#3d4f6f', font: { size: 10 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#3d4f6f', font: { size: 10 } }, min: 0 }
+    }
+  };
+}
+
+function radarOpts() {
+  return {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { color: '#6b7fa3', font: { family: 'DM Sans', size: 11 } } } },
+    scales: { r: { grid: { color: 'rgba(255,255,255,0.06)' }, angleLines: { color: 'rgba(255,255,255,0.06)' }, pointLabels: { color: '#6b7fa3', font: { size: 11 } }, ticks: { display: false }, min: 0, max: 100 } }
+  };
+}
+
+// ---- Save & Compare ----
+function saveMaterial() {
+  if (!STATE.lastResult) return toast('No prediction to save', 'error');
+  const m = { ...STATE.lastResult, id: Date.now().toString(36), savedAt: new Date().toISOString() };
+  STATE.savedMaterials.unshift(m);
+  saveState();
+  toast(`"${m.name}" saved!`, 'success');
+}
+
+function addToCompare() {
+  if (!STATE.lastResult) return toast('No prediction to compare', 'error');
+  if (STATE.compareList.length >= 6) return toast('Max 6 materials for comparison', 'error');
+  const exists = STATE.compareList.find(c => c.name === STATE.lastResult.name);
+  if (exists) return toast('Already in compare list', 'info');
+  STATE.compareList.push({ ...STATE.lastResult, id: Date.now().toString(36) });
+  saveState();
+  toast(`Added to comparison!`, 'success');
+}
+
+// ---- Home Stats ----
+function updateHomeStats() {
+  document.getElementById('stat-materials').textContent = STATE.savedMaterials.length;
+  document.getElementById('stat-experiments').textContent = STATE.experiments.length;
+  const avg = STATE.savedMaterials.length > 0
+    ? Math.round(STATE.savedMaterials.reduce((s, m) => s + m.results.smartScore, 0) / STATE.savedMaterials.length) : 0;
+  document.getElementById('stat-score').textContent = avg;
+  document.getElementById('stat-comparisons').textContent = STATE.compareList.length;
+}
+
+// ---- Material Generator ----
+const GEN_PRESETS = {
+  high_strength:      { type: 'SMA', crystal: 'FCC', temp: [20, 40], density: [55, 80], elasticity: [70, 95], conductivity: [30, 55] },
+  high_conductivity:  { type: 'Piezoelectric', crystal: 'HCP', temp: [40, 70], density: [30, 55], elasticity: [40, 65], conductivity: [75, 98] },
+  high_thermal:       { type: 'Thermochromic', crystal: 'BCC', temp: [70, 98], density: [25, 50], elasticity: [35, 60], conductivity: [20, 50] },
+  eco_friendly:       { type: 'Composite', crystal: 'FCC', temp: [30, 55], density: [10, 30], elasticity: [50, 75], conductivity: [40, 65] },
+  balanced:           { type: 'Composite', crystal: 'FCC', temp: [40, 65], density: [40, 60], elasticity: [45, 70], conductivity: [45, 70] },
+};
+
+function generateMaterial() {
+  const goal = document.getElementById('gen-goal').value;
+  const preset = GEN_PRESETS[goal];
+  const rand = (range) => Math.round(range[0] + Math.random() * (range[1] - range[0]));
+
+  document.getElementById('mat-type').value = preset.type;
+  document.getElementById('mat-crystal').value = preset.crystal;
+
+  const temp = rand(preset.temp);
+  const density = rand(preset.density);
+  const elasticity = rand(preset.elasticity);
+  const conductivity = rand(preset.conductivity);
+
+  document.getElementById('sl-temp').value = temp; updateSlider('temp', temp);
+  document.getElementById('sl-density').value = density; updateSlider('density', density);
+  document.getElementById('sl-elasticity').value = elasticity; updateSlider('elasticity', elasticity);
+  document.getElementById('sl-conductivity').value = conductivity; updateSlider('conductivity', conductivity);
+
+  const names = {
+    high_strength: ['TitanAlloy', 'ForceMax', 'IronPrime', 'DuraSteel'],
+    high_conductivity: ['VoltCrystal', 'PiezoMax', 'ChargeFlow', 'IonicPrime'],
+    high_thermal: ['HeatSense', 'ThermoShift', 'CaloricX', 'FluxTherm'],
+    eco_friendly: ['GreenCore', 'EcoBlend', 'BioFusion', 'NaturaTech'],
+    balanced: ['OmniMat', 'BalanceX', 'HybridCore', 'FlexiPrime'],
+  };
+  const nameList = names[goal] || names.balanced;
+  const name = nameList[Math.floor(Math.random() * nameList.length)] + '-' + Math.random().toString(36).slice(-3).toUpperCase();
+  document.getElementById('mat-name').value = name;
+
+  toast(`Generated "${name}" for ${goal.replace('_', ' ')}`, 'success');
+}
+
+// ---- PDF Export ----
+function exportPDF() {
+  window.print();
+  toast('Print dialog opened for PDF export', 'info');
+}
+
+// ==========================================
+// materiAI — Modules Part 2
+// Compare, Dashboard, Chat, Simulation Page,
+// Sustainability, Toolkit, Experiments, Init
+// ==========================================
+
+// ---- Simulation Page ----
+function initSimulationPage() {
+  if (STATE.charts.tempSweep) STATE.charts.tempSweep.destroy();
+  if (STATE.charts.pressureSweep) STATE.charts.pressureSweep.destroy();
+  if (STATE.charts.phase) STATE.charts.phase.destroy();
+
+  const labels = Array.from({length: 25}, (_, i) => (100 + i * 50));
+  const makeData = (base, amp) => labels.map((t, i) => Math.round(base + amp * Math.sin(i / 4) + (Math.random() - 0.5) * 8));
+
+  STATE.charts.tempSweep = new Chart(document.getElementById('temp-sweep-chart'), {
+    type: 'line',
+    data: {
+      labels: labels.map(l => l + 'K'),
+      datasets: [
+        { label: 'Strength', data: makeData(70, 20), borderColor: '#4f8ef7', tension: 0.4, fill: false },
+        { label: 'Elasticity', data: makeData(60, 15), borderColor: '#00d4aa', tension: 0.4, fill: false },
+        { label: 'Conductivity', data: makeData(50, 25), borderColor: '#7c5cfc', tension: 0.4, fill: false }
+      ]
+    },
+    options: chartOpts()
+  });
+
+  STATE.charts.pressureSweep = new Chart(document.getElementById('pressure-sweep-chart'), {
+    type: 'line',
+    data: {
+      labels: Array.from({length: 20}, (_, i) => (i * 50) + ' MPa'),
+      datasets: [
+        { label: 'Deformation', data: Array.from({length: 20}, (_, i) => Math.round(5 + i * 3.5 + (Math.random() - 0.5) * 5)), borderColor: '#f5a623', tension: 0.3, fill: { target: 'origin', above: 'rgba(245,166,35,0.08)' } },
+        { label: 'Stress Response', data: Array.from({length: 20}, (_, i) => Math.round(10 + i * 4 + Math.sin(i / 3) * 10)), borderColor: '#f74f4f', tension: 0.3, fill: false }
+      ]
+    },
+    options: chartOpts()
+  });
+
+  STATE.charts.phase = new Chart(document.getElementById('phase-chart'), {
+    type: 'scatter',
+    data: {
+      datasets: [
+        { label: 'Austenite', data: Array.from({length: 30}, () => ({ x: 300 + Math.random() * 600, y: 200 + Math.random() * 500 })), backgroundColor: 'rgba(79,142,247,0.6)', pointRadius: 5 },
+        { label: 'Martensite', data: Array.from({length: 30}, () => ({ x: 100 + Math.random() * 400, y: 50 + Math.random() * 300 })), backgroundColor: 'rgba(124,92,252,0.6)', pointRadius: 5 },
+        { label: 'Mixed Phase', data: Array.from({length: 20}, () => ({ x: 250 + Math.random() * 300, y: 150 + Math.random() * 300 })), backgroundColor: 'rgba(0,212,170,0.6)', pointRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#6b7fa3', font: { family: 'DM Sans', size: 11 } } } },
+      scales: {
+        x: { title: { display: true, text: 'Temperature (K)', color: '#6b7fa3' }, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#3d4f6f' } },
+        y: { title: { display: true, text: 'Pressure (MPa)', color: '#6b7fa3' }, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#3d4f6f' } }
+      }
+    }
+  });
+}
+
+function runTempSweep() {
+  const max = +document.getElementById('sl-temp-sweep').value;
+  document.getElementById('val-temp-sweep').textContent = `300-${max}`;
+  if (STATE.charts.tempSweep) {
+    const n = 25;
+    const labels = Array.from({length: n}, (_, i) => Math.round(300 + (max - 300) * i / n) + 'K');
+    STATE.charts.tempSweep.data.labels = labels;
+    STATE.charts.tempSweep.data.datasets.forEach(ds => {
+      ds.data = Array.from({length: n}, (_, i) => Math.round(50 + 30 * Math.sin(i * max / 3000) + (Math.random() - 0.5) * 10));
+    });
+    STATE.charts.tempSweep.update();
+  }
+}
+
+function runPressureSweep() {
+  document.getElementById('val-pressure-sweep').textContent = document.getElementById('sl-pressure-sweep').value;
+  if (STATE.charts.pressureSweep) {
+    const max = +document.getElementById('sl-pressure-sweep').value;
+    STATE.charts.pressureSweep.data.datasets.forEach(ds => {
+      ds.data = Array.from({length: 20}, (_, i) => Math.round(5 + i * (max / 250) + (Math.random() - 0.5) * 8));
+    });
+    STATE.charts.pressureSweep.update();
+  }
+}
+
+// ---- Compare & Ranking ----
+function renderCompare() {
+  const grid = document.getElementById('compare-grid');
+  const empty = document.getElementById('compare-empty');
+  const all = [...STATE.savedMaterials];
+
+  if (all.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  grid.innerHTML = all.map(m => `
+    <label class="card" style="cursor:pointer;padding:1rem;display:flex;align-items:center;gap:0.75rem">
+      <input type="checkbox" class="compare-check" data-id="${m.id}" ${STATE.compareList.find(c => c.id === m.id) ? 'checked' : ''} onchange="toggleCompare('${m.id}')">
+      <div>
+        <div style="font-weight:600;font-size:0.85rem">${m.name}</div>
+        <div style="font-size:0.72rem;color:var(--text-muted)">${m.type} · Score: ${m.results.smartScore}</div>
+      </div>
+    </label>
+  `).join('');
+
+  updateRanking();
+}
+
+function toggleCompare(id) {
+  const exists = STATE.compareList.findIndex(c => c.id === id);
+  if (exists >= 0) { STATE.compareList.splice(exists, 1); }
+  else {
+    const mat = STATE.savedMaterials.find(m => m.id === id);
+    if (mat && STATE.compareList.length < 6) STATE.compareList.push(mat);
+  }
+  saveState();
+  updateRanking();
+}
+
+function updateRanking() {
+  const goal = document.getElementById('rank-goal').value;
+  const mats = STATE.compareList.length > 0 ? STATE.compareList : STATE.savedMaterials.slice(0, 6);
+  if (mats.length === 0) return;
+
+  // Radar chart
+  if (STATE.charts.compareRadar) STATE.charts.compareRadar.destroy();
+  const colors = ['#4f8ef7', '#7c5cfc', '#00d4aa', '#f5a623', '#f74f4f', '#4fc3f7'];
+  STATE.charts.compareRadar = new Chart(document.getElementById('compare-radar'), {
+    type: 'radar',
+    data: {
+      labels: ['Strength', 'Thermal', 'Conductivity', 'Durability', 'Eco Score'],
+      datasets: mats.map((m, i) => ({
+        label: m.name,
+        data: [m.results.strength, m.results.thermal, m.results.conductivity, m.results.durability, m.results.ecoScore],
+        borderColor: colors[i % 6],
+        backgroundColor: colors[i % 6] + '20',
+        pointBackgroundColor: colors[i % 6]
+      }))
+    },
+    options: radarOpts()
+  });
+
+  // Rankings table
+  const scored = mats.map(m => {
+    let score;
+    if (goal === 'strength') score = m.results.strength;
+    else if (goal === 'thermal') score = m.results.thermal;
+    else if (goal === 'conductivity') score = m.results.conductivity;
+    else if (goal === 'eco') score = m.results.ecoScore;
+    else score = m.results.smartScore;
+    return { ...m, rankScore: score };
+  }).sort((a, b) => b.rankScore - a.rankScore);
+
+  const medals = ['🥇', '🥈', '🥉'];
+  document.getElementById('rankings-table').innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>Rank</th><th>Material</th><th>Type</th><th>Score</th></tr></thead>
+      <tbody>${scored.map((m, i) => `
+        <tr><td>${i < 3 ? `<span class="medal">${medals[i]}</span>` : i + 1}</td><td style="font-weight:600">${m.name}</td><td><span class="badge badge-blue">${m.type}</span></td><td style="font-weight:700;color:var(--teal)">${m.rankScore}</td></tr>
+      `).join('')}</tbody>
+    </table>`;
+}
+
+// ---- Dashboard ----
+function renderDashboard() {
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="card stat-card"><div class="stat-num text-blue">${STATE.savedMaterials.length}</div><div class="stat-label">Saved Materials</div></div>
+    <div class="card stat-card"><div class="stat-num text-purple">${STATE.experiments.length}</div><div class="stat-label">Experiments</div></div>
+    <div class="card stat-card"><div class="stat-num text-teal">${STATE.savedMaterials.length ? Math.round(STATE.savedMaterials.reduce((s, m) => s + m.results.smartScore, 0) / STATE.savedMaterials.length) : 0}</div><div class="stat-label">Avg Score</div></div>
+    <div class="card stat-card"><div class="stat-num text-gold">${STATE.chatHistory.length}</div><div class="stat-label">AI Queries</div></div>`;
+
+  // Saved materials list
+  const sl = document.getElementById('saved-list');
+  if (STATE.savedMaterials.length === 0) {
+    sl.innerHTML = '<p class="text-muted" style="text-align:center;padding:2rem;font-size:0.83rem">No materials saved yet</p>';
+  } else {
+    sl.innerHTML = STATE.savedMaterials.map(m => `
+      <div class="exp-item" onclick="replayExperiment('${m.id}')">
+        <div style="flex:1"><div class="exp-name">${m.name}</div><div class="exp-meta">${m.type} · ${new Date(m.savedAt || m.timestamp).toLocaleDateString()}</div></div>
+        <div class="exp-score">${m.results.smartScore}</div>
+        <button class="btn btn-sm btn-ghost" onclick="event.stopPropagation();deleteSaved('${m.id}')" title="Delete">🗑️</button>
+      </div>`).join('');
+  }
+
+  // Leaderboard
+  const lb = document.getElementById('leaderboard');
+  const top = [...STATE.savedMaterials].sort((a, b) => b.results.smartScore - a.results.smartScore).slice(0, 5);
+  const medals = ['🥇', '🥈', '🥉', '4', '5'];
+  lb.innerHTML = top.length === 0 ? '<p class="text-muted" style="text-align:center;padding:2rem;font-size:0.83rem">No data yet</p>' :
+    top.map((m, i) => `<div class="exp-item"><div style="font-size:1.2rem;width:30px;text-align:center">${medals[i]}</div><div style="flex:1"><div class="exp-name">${m.name}</div><div class="exp-meta">${m.type}</div></div><div class="exp-score">${m.results.smartScore}</div></div>`).join('');
+
+  // Recent experiments
+  const re = document.getElementById('recent-experiments');
+  const recent = STATE.experiments.slice(0, 8);
+  re.innerHTML = recent.length === 0 ? '<p class="text-muted" style="text-align:center;padding:2rem;font-size:0.83rem">No experiments yet</p>' :
+    recent.map(e => `<div class="exp-item" onclick="replayExperiment('${e.id}')"><div style="flex:1"><div class="exp-name">${e.name}</div><div class="exp-meta">${e.type} · ${new Date(e.timestamp).toLocaleString()}</div></div><div class="exp-score">${e.results.smartScore}</div></div>`).join('');
+}
+
+function deleteSaved(id) {
+  STATE.savedMaterials = STATE.savedMaterials.filter(m => m.id !== id);
+  STATE.compareList = STATE.compareList.filter(m => m.id !== id);
+  saveState(); renderDashboard();
+  toast('Material deleted', 'info');
+}
+
+function exportCSV() {
+  if (STATE.savedMaterials.length === 0) return toast('No materials to export', 'error');
+  const headers = 'Name,Type,Strength,Thermal,Conductivity,Durability,SmartScore,EcoScore,Crystal,Date\n';
+  const rows = STATE.savedMaterials.map(m => `${m.name},${m.type},${m.results.strength},${m.results.thermal},${m.results.conductivity},${m.results.durability},${m.results.smartScore},${m.results.ecoScore},${m.inputs.crystal},${m.timestamp}`).join('\n');
+  const blob = new Blob([headers + rows], { type: 'text/csv' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'materiAI_export.csv'; a.click();
+  toast('CSV exported!', 'success');
+}
+
+// ---- Sustainability ----
+function renderSustainability() {
+  if (STATE.savedMaterials.length === 0) {
+    document.getElementById('sustain-empty').style.display = 'block';
+    document.getElementById('sustain-content').style.display = 'none';
+    return;
+  }
+  document.getElementById('sustain-empty').style.display = 'none';
+  document.getElementById('sustain-content').style.display = 'block';
+
+  const cards = document.getElementById('sustain-cards');
+  cards.innerHTML = STATE.savedMaterials.slice(0, 6).map(m => {
+    const carbon = Math.round(100 - m.results.ecoScore + Math.random() * 10);
+    const recycle = Math.round(m.results.ecoScore * 0.9 + Math.random() * 10);
+    return `<div class="card">
+      <div style="font-weight:600;margin-bottom:0.5rem">${m.name}</div>
+      <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Eco Score</span><span class="prop-bar-val text-teal">${m.results.ecoScore}</span></div><div class="prop-bar-track"><div class="prop-bar-fill" style="background:var(--teal);width:${m.results.ecoScore}%"></div></div></div>
+      <div class="prop-bar-container"><div class="prop-bar-header"><span class="prop-bar-name">Recyclability</span><span class="prop-bar-val text-blue">${recycle}%</span></div><div class="prop-bar-track"><div class="prop-bar-fill" style="background:var(--blue);width:${recycle}%"></div></div></div>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.5rem">CO₂ footprint: ~${carbon}g/kg</div>
+    </div>`;
+  }).join('');
+
+  if (STATE.charts.sustain) STATE.charts.sustain.destroy();
+  STATE.charts.sustain = new Chart(document.getElementById('sustain-chart'), {
+    type: 'bar',
+    data: {
+      labels: STATE.savedMaterials.slice(0, 6).map(m => m.name),
+      datasets: [
+        { label: 'Eco Score', data: STATE.savedMaterials.slice(0, 6).map(m => m.results.ecoScore), backgroundColor: 'rgba(0,212,170,0.6)' },
+        { label: 'Carbon (inv)', data: STATE.savedMaterials.slice(0, 6).map(m => 100 - Math.round(100 - m.results.ecoScore + Math.random() * 5)), backgroundColor: 'rgba(247,79,79,0.4)' }
+      ]
+    },
+    options: chartOpts()
+  });
+}
+
+// ---- Analysis Page ----
+function renderAnalysis(material) {
+  if (!material) return;
+  document.getElementById('analysis-empty').style.display = 'none';
+  document.getElementById('analysis-content').style.display = 'block';
+  const r = material.results;
+
+  document.getElementById('analysis-stats').innerHTML = `
+    <div class="card stat-card"><div class="stat-num text-blue">${r.strength}</div><div class="stat-label">Strength</div></div>
+    <div class="card stat-card"><div class="stat-num text-gold">${r.thermal}</div><div class="stat-label">Thermal</div></div>
+    <div class="card stat-card"><div class="stat-num text-purple">${r.conductivity}</div><div class="stat-label">Conductivity</div></div>
+    <div class="card stat-card"><div class="stat-num text-teal">${r.smartScore}</div><div class="stat-label">Smart Score</div></div>`;
+
+  if (STATE.charts.analysisBar) STATE.charts.analysisBar.destroy();
+  STATE.charts.analysisBar = new Chart(document.getElementById('analysis-bar-chart'), {
+    type: 'bar',
+    data: {
+      labels: ['Strength', 'Thermal', 'Conductivity', 'Durability', 'Eco'],
+      datasets: [{ data: [r.strength, r.thermal, r.conductivity, r.durability, r.ecoScore],
+        backgroundColor: ['#4f8ef7', '#f5a623', '#7c5cfc', '#00d4aa', '#4fc3f7'] }]
+    },
+    options: { ...chartOpts(), plugins: { legend: { display: false } } }
+  });
+
+  if (STATE.charts.analysisRadar) STATE.charts.analysisRadar.destroy();
+  STATE.charts.analysisRadar = new Chart(document.getElementById('analysis-radar-chart'), {
+    type: 'radar',
+    data: {
+      labels: ['Strength', 'Thermal', 'Conductivity', 'Durability', 'Eco'],
+      datasets: [{ label: material.name, data: [r.strength, r.thermal, r.conductivity, r.durability, r.ecoScore],
+        borderColor: '#4f8ef7', backgroundColor: 'rgba(79,142,247,0.15)', pointBackgroundColor: '#4f8ef7' }]
+    },
+    options: radarOpts()
+  });
+
+  document.getElementById('analysis-breakdown').innerHTML = `
+    <p>📌 <strong>${material.name}</strong> (${material.type}) — Crystal: ${material.inputs.crystal}</p>
+    <p>🔩 <strong>Strength ${r.strength}/100</strong> — ${r.strength > 70 ? 'Excellent load-bearing capability' : r.strength > 40 ? 'Moderate structural performance' : 'Low strength, consider reinforcement'}</p>
+    <p>🌡️ <strong>Thermal ${r.thermal}/100</strong> — ${r.thermal > 70 ? 'High thermal stability' : 'Moderate thermal response'}</p>
+    <p>⚡ <strong>Conductivity ${r.conductivity}/100</strong> — ${r.conductivity > 70 ? 'Excellent for energy applications' : 'Standard conductivity range'}</p>
+    <p>🛡️ <strong>Durability ${r.durability}/100</strong> — ${r.durability > 70 ? 'Long lifecycle expected' : 'May need durability improvements'}</p>
+    <p>🌿 <strong>Eco Score ${r.ecoScore}/100</strong> — ${r.ecoScore > 70 ? 'Environmentally sustainable' : 'Consider greener alternatives'}</p>`;
+}
+
+// ==========================================
+// materiAI — Modules Part 3
+// AI Chat, Toolkit, Experiment Replay, Init
+// ==========================================
+
+// ---- AI Chat ----
+const AI_KNOWLEDGE = {
+  'shape memory': 'Shape Memory Alloys (SMAs) are metallic alloys that can return to a pre-defined shape when heated. Key types include NiTi (Nitinol), Cu-based, and Fe-based SMAs. They exhibit superelasticity and the shape memory effect through martensitic phase transformations. Applications: medical stents, actuators, aerospace couplings, and seismic dampers.',
+  'piezoelectric': 'Piezoelectric materials generate electric charge in response to mechanical stress (direct effect) and deform under electric fields (converse effect). Common materials: PZT (lead zirconate titanate), BaTiO₃, PVDF polymers, and quartz. Used in sensors, energy harvesting, ultrasonic transducers, and precision actuators.',
+  'thermochromic': 'Thermochromic materials change color in response to temperature variations. Types include liquid crystals, leuco dyes, and metal oxide thermochromics. Key property: transition temperature (Tc). Applications: smart windows, thermal indicators, food packaging, and temperature-sensitive coatings.',
+  'composite': 'Composite smart materials combine two or more constituent materials to achieve properties not available from individual components. Examples: fiber-reinforced polymers with embedded sensors, shape memory polymer composites, and piezoelectric fiber composites. They offer tunable multi-functionality.',
+  'smart score': 'The Smart Score in materiAI is a weighted composite metric that evaluates overall material intelligence. It considers: strength (structural capability), thermal response (temperature sensitivity), conductivity (energy transfer), elasticity (deformation recovery), and density (weight efficiency). Weights vary by material type — e.g., SMAs prioritize strength, while piezoelectrics prioritize conductivity.',
+  'temperature': 'Temperature affects smart materials by influencing phase transformations (SMAs), Curie temperature behavior (piezoelectrics), and transition thresholds (thermochromics). Higher temperature response values indicate greater sensitivity to thermal stimuli.',
+  'conductivity': 'Electrical/thermal conductivity determines how well a material transfers energy. Critical for piezoelectric applications (charge transport) and composite sensor networks. Measured in S/m for electrical and W/(m·K) for thermal conductivity.',
+  'crystal': 'Crystal structure significantly affects material properties. FCC (Face-Centered Cubic): high ductility, good strength. BCC (Body-Centered Cubic): high strength, moderate ductility. HCP (Hexagonal Close-Packed): anisotropic properties, good for specific orientations. Amorphous: isotropic but lower crystalline order.',
+  'sustainability': 'Material sustainability considers: energy consumption in production, recyclability, toxicity, carbon footprint, and lifecycle impact. Eco scores in materiAI factor in density (lower = lighter = less transport energy), production complexity, and material abundance.',
+  'default': 'I can help with questions about smart materials including Shape Memory Alloys (SMAs), piezoelectric materials, thermochromic compounds, and composites. Ask about material properties, prediction methods, crystal structures, or sustainability analysis!'
+};
+
+function getAIResponse(msg) {
+  const lower = msg.toLowerCase();
+  for (const [key, response] of Object.entries(AI_KNOWLEDGE)) {
+    if (key !== 'default' && lower.includes(key)) return response;
+  }
+  if (lower.includes('compare') || lower.includes('vs') || lower.includes('versus')) {
+    return 'To compare materials effectively, consider these key differentiators:\n\n• **SMA vs Piezo**: SMAs excel in mechanical recovery; piezoelectrics in electrical response\n• **Thermo vs Composite**: Thermochromics are single-function (color); composites are multi-functional\n• **Strength vs Flexibility**: Trade-off governed by crystal structure and composition\n\nUse the Compare Lab to run side-by-side radar chart comparisons!';
+  }
+  if (lower.includes('best') || lower.includes('recommend')) {
+    return 'Material recommendations depend on your application goal:\n\n🔩 **High Strength**: SMA with FCC crystal, high elasticity\n⚡ **Energy Harvesting**: Piezoelectric with high conductivity\n🌡️ **Thermal Sensing**: Thermochromic with high temp response\n⚖️ **Balanced**: Composite with optimized parameters\n🌿 **Eco-Friendly**: Low density, composite materials\n\nTry different configurations in the Material Lab!';
+  }
+  if (lower.includes('how') && lower.includes('work')) {
+    return 'materiAI uses weighted prediction models for each material type. The system:\n\n1. Takes your input parameters (temp response, density, elasticity, conductivity)\n2. Applies material-specific weight matrices\n3. Factors in crystal structure bonuses\n4. Generates property predictions (strength, thermal stability, conductivity, durability)\n5. Calculates a composite Smart Score\n6. Provides AI-generated insights based on the results\n\nAll predictions are saved to your experiment history for replay!';
+  }
+  return AI_KNOWLEDGE['default'];
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const messages = document.getElementById('chat-messages');
+  messages.innerHTML += `<div class="chat-msg user">${escapeHtml(msg)}</div>`;
+  messages.innerHTML += `<div class="chat-msg ai" style="opacity:0.5"><span class="animate-pulse">Thinking...</span></div>`;
+  messages.scrollTop = messages.scrollHeight;
+
+  STATE.chatHistory.push({ role: 'user', msg, time: new Date().toISOString() });
+
+  setTimeout(() => {
+    const response = getAIResponse(msg);
+    const aiMsgs = messages.querySelectorAll('.chat-msg.ai');
+    const lastAi = aiMsgs[aiMsgs.length - 1];
+    lastAi.style.opacity = '1';
+    lastAi.innerHTML = response.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    messages.scrollTop = messages.scrollHeight;
+    STATE.chatHistory.push({ role: 'ai', msg: response, time: new Date().toISOString() });
+    saveState();
+  }, 800 + Math.random() * 600);
+}
+
+function askSuggestion(btn) {
+  document.getElementById('chat-input').value = btn.textContent;
+  sendChat();
+}
+
+function escapeHtml(text) {
+  const d = document.createElement('div'); d.textContent = text; return d.innerHTML;
+}
+
+// ---- Experiment History & Replay ----
+function renderExpHistory() {
+  const list = document.getElementById('exp-history-list');
+  if (STATE.experiments.length === 0) {
+    list.innerHTML = '<p class="text-muted" style="text-align:center;padding:2rem">No experiments yet. Run predictions in the Material Lab.</p>';
+    return;
+  }
+  list.innerHTML = STATE.experiments.map(e => `
+    <div class="exp-item" onclick="replayExperiment('${e.id}')">
+      <div style="flex:1">
+        <div class="exp-name">${e.name}</div>
+        <div class="exp-meta">${e.type} · ${e.inputs.crystal} · ${new Date(e.timestamp).toLocaleString()}</div>
+      </div>
+      <div class="exp-score">${e.results.smartScore}</div>
+      <button class="btn btn-sm btn-primary" onclick="event.stopPropagation();replayExperiment('${e.id}')">▶ Replay</button>
+    </div>
+  `).join('');
+}
+
+function replayExperiment(id) {
+  const exp = STATE.experiments.find(e => e.id === id) || STATE.savedMaterials.find(m => m.id === id);
+  if (!exp) return toast('Experiment not found', 'error');
+
+  closeModal('experiments-modal');
+  navigateTo('lab');
+
+  // Restore inputs
+  document.getElementById('mat-type').value = exp.type;
+  document.getElementById('mat-name').value = exp.name;
+  document.getElementById('sl-temp').value = exp.inputs.temp; updateSlider('temp', exp.inputs.temp);
+  document.getElementById('sl-density').value = exp.inputs.density; updateSlider('density', exp.inputs.density);
+  document.getElementById('sl-elasticity').value = exp.inputs.elasticity; updateSlider('elasticity', exp.inputs.elasticity);
+  document.getElementById('sl-conductivity').value = exp.inputs.conductivity; updateSlider('conductivity', exp.inputs.conductivity);
+  document.getElementById('mat-crystal').value = exp.inputs.crystal;
+  document.getElementById('mat-notes').value = exp.inputs.notes || '';
+
+  // Restore results
+  STATE.lastResult = exp;
+  document.getElementById('lab-empty').style.display = 'none';
+  document.getElementById('lab-loading').style.display = 'none';
+  document.getElementById('lab-results').style.display = 'block';
+
+  const r = exp.results;
+  document.getElementById('smart-score').textContent = r.smartScore;
+  document.getElementById('eco-score').textContent = r.ecoScore;
+  document.getElementById('confidence').textContent = r.confidence + '%';
+
+  const gauge = document.getElementById('score-gauge');
+  const hue = r.smartScore > 70 ? '150' : r.smartScore > 40 ? '45' : '0';
+  gauge.style.background = `conic-gradient(from 0deg, hsla(${hue},80%,50%,0.2) ${r.smartScore * 3.6}deg, transparent 0)`;
+
+  setTimeout(() => {
+    setBar('bar-strength', 'res-strength', r.strength);
+    setBar('bar-thermal', 'res-thermal', r.thermal);
+    setBar('bar-cond', 'res-cond', r.conductivity);
+    setBar('bar-durability', 'res-durability', r.durability);
+  }, 100);
+
+  document.getElementById('ai-insights').innerHTML = (exp.insights || []).map(i => `<div style="margin-bottom:0.5rem">${i}</div>`).join('');
+  initSimChart();
+
+  // Also show in analysis
+  renderAnalysis(exp);
+
+  toast(`Replaying: ${exp.name}`, 'success');
+}
+
+// ---- Toolkit ----
+function showTool(name) {
+  ['converter', 'ptable', 'logger'].forEach(t => {
+    document.getElementById('tool-' + t).style.display = t === name ? 'block' : 'none';
+    document.getElementById('tool-tab-' + t).style.background = t === name ? 'rgba(79,142,247,0.15)' : '';
+  });
+  if (name === 'ptable') renderPeriodicTable();
+  if (name === 'logger') renderLogs();
+}
+
+// Unit Converter
+const CONV_UNITS = {
+  length: { m: 1, cm: 100, mm: 1000, km: 0.001, in: 39.3701, ft: 3.28084, nm: 1e9, μm: 1e6 },
+  mass: { kg: 1, g: 1000, mg: 1e6, lb: 2.20462, oz: 35.274, ton: 0.001 },
+  temperature: { C: 'special', F: 'special', K: 'special' },
+  pressure: { Pa: 1, kPa: 0.001, MPa: 1e-6, GPa: 1e-9, atm: 9.8692e-6, bar: 1e-5, psi: 1.45038e-4 }
+};
+
+function updateConvUnits() {
+  const cat = document.getElementById('conv-cat').value;
+  const units = Object.keys(CONV_UNITS[cat]);
+  ['conv-from-unit', 'conv-to-unit'].forEach((id, i) => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = units.map((u, j) => `<option value="${u}" ${j === i ? 'selected' : ''}>${u}</option>`).join('');
+  });
+  if (units.length > 1) document.getElementById('conv-to-unit').value = units[1];
+  convert();
+}
+
+function convert() {
+  const cat = document.getElementById('conv-cat').value;
+  const val = +document.getElementById('conv-from-val').value;
+  const from = document.getElementById('conv-from-unit').value;
+  const to = document.getElementById('conv-to-unit').value;
+  let result;
+
+  if (cat === 'temperature') {
+    let celsius;
+    if (from === 'C') celsius = val;
+    else if (from === 'F') celsius = (val - 32) * 5 / 9;
+    else celsius = val - 273.15;
+
+    if (to === 'C') result = celsius;
+    else if (to === 'F') result = celsius * 9 / 5 + 32;
+    else result = celsius + 273.15;
+  } else {
+    const units = CONV_UNITS[cat];
+    result = val / units[from] * units[to];
+  }
+  document.getElementById('conv-to-val').value = parseFloat(result.toPrecision(8));
+}
+
+// Periodic Table
+const ELEMENTS = [
+  ['H','','','','','','','','','','','','','','','','','He'],
+  ['Li','Be','','','','','','','','','','','B','C','N','O','F','Ne'],
+  ['Na','Mg','','','','','','','','','','','Al','Si','P','S','Cl','Ar'],
+  ['K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr'],
+  ['Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn','Sb','Te','I','Xe'],
+  ['Cs','Ba','La','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Tl','Pb','Bi','Po','At','Rn'],
+  ['Fr','Ra','Ac','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']
+];
+
+function renderPeriodicTable() {
+  const grid = document.getElementById('periodic-grid');
+  let num = 0;
+  grid.innerHTML = ELEMENTS.map(row => row.map(el => {
+    if (!el) return '<div></div>';
+    num++;
+    return `<div class="element-cell" title="${el}"><div class="el-num">${num}</div><div class="el-sym">${el}</div></div>`;
+  }).join('')).join('');
+}
+
+// Data Logger
+function addLog() {
+  const entry = document.getElementById('log-entry').value.trim();
+  if (!entry) return;
+  STATE.logs.unshift({ text: entry, time: new Date().toISOString() });
+  saveState();
+  document.getElementById('log-entry').value = '';
+  renderLogs();
+  toast('Log entry added', 'success');
+}
+
+function renderLogs() {
+  const list = document.getElementById('log-list');
+  list.innerHTML = STATE.logs.length === 0 ? '<p class="text-muted" style="font-size:0.8rem">No log entries yet</p>' :
+    STATE.logs.map(l => `<div style="padding:0.5rem 0;border-bottom:1px solid var(--card-border);font-size:0.8rem">
+      <div style="color:var(--text-dim);font-size:0.68rem;margin-bottom:0.2rem">${new Date(l.time).toLocaleString()}</div>
+      <div>${escapeHtml(l.text)}</div>
+    </div>`).join('');
+}
+
+// ---- Pre-Built Default Materials ----
+const DEFAULT_MATERIALS = [
+  {
+    id: 'def-sma', name: 'NiTi-Alpha-7', type: 'SMA',
+    inputs: { temp: 35, density: 62, elasticity: 85, conductivity: 42, crystal: 'FCC', notes: 'Pre-built SMA reference' },
+    results: { strength: 82, thermal: 48, conductivity: 45, durability: 78, smartScore: 71, ecoScore: 62, confidence: 91 },
+    insights: ['🔩 High strength aligns well with SMA applications like actuators and medical stents.', '📈 Confidence level: 91% — based on parameter distribution analysis.'],
+    timestamp: new Date(Date.now() - 86400000 * 3).toISOString(), savedAt: new Date(Date.now() - 86400000 * 3).toISOString()
+  },
+  {
+    id: 'def-piezo', name: 'VoltCrystal-9X', type: 'Piezoelectric',
+    inputs: { temp: 55, density: 38, elasticity: 50, conductivity: 88, crystal: 'HCP', notes: 'Pre-built piezo reference' },
+    results: { strength: 51, thermal: 58, conductivity: 89, durability: 55, smartScore: 68, ecoScore: 72, confidence: 88 },
+    insights: ['⚡ Strong conductivity ideal for piezoelectric energy harvesting applications.', '🌿 Good eco-score indicates environmentally sustainable material composition.'],
+    timestamp: new Date(Date.now() - 86400000 * 2).toISOString(), savedAt: new Date(Date.now() - 86400000 * 2).toISOString()
+  },
+  {
+    id: 'def-thermo', name: 'HeatSense-T3', type: 'Thermochromic',
+    inputs: { temp: 92, density: 30, elasticity: 45, conductivity: 35, crystal: 'BCC', notes: 'Pre-built thermochromic reference' },
+    results: { strength: 44, thermal: 86, conductivity: 38, durability: 48, smartScore: 59, ecoScore: 78, confidence: 85 },
+    insights: ['🌡️ Excellent thermal response for thermochromic sensor and display applications.', '🌿 Good eco-score indicates environmentally sustainable material composition.'],
+    timestamp: new Date(Date.now() - 86400000).toISOString(), savedAt: new Date(Date.now() - 86400000).toISOString()
+  },
+  {
+    id: 'def-comp', name: 'OmniMat-B5', type: 'Composite',
+    inputs: { temp: 52, density: 45, elasticity: 60, conductivity: 58, crystal: 'FCC', notes: 'Pre-built balanced composite' },
+    results: { strength: 65, thermal: 62, conductivity: 60, durability: 64, smartScore: 63, ecoScore: 70, confidence: 87 },
+    insights: ['📊 Moderate Smart Score — consider optimizing key parameters for improvement.', '🌿 Good eco-score indicates environmentally sustainable material composition.'],
+    timestamp: new Date().toISOString(), savedAt: new Date().toISOString()
+  }
+];
+
+function seedDefaults() {
+  if (STATE.savedMaterials.length === 0) {
+    STATE.savedMaterials = [...DEFAULT_MATERIALS];
+    STATE.compareList = [...DEFAULT_MATERIALS];
+    STATE.experiments = DEFAULT_MATERIALS.map(m => ({ ...m, id: 'exp-' + m.id }));
+    saveState();
+  }
+}
+
+// ---- Initialization ----
+document.addEventListener('DOMContentLoaded', () => {
+  seedDefaults();
+  updateHomeStats();
+  updateConvUnits();
+  updateMaterialBadge();
+  // Sync global selector
+  const gs = document.getElementById('global-mat-select');
+  if (gs) gs.value = STATE.activeMaterial;
+
+  // Click outside modal to close
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('active');
+    });
+  });
+});
+
+// ==========================================
+// materiAI — Demo Mode & Cause-Effect Engine
+// ==========================================
+
+const DEMO_CONFIGS = {
+  piezo: {
+    title: '⚡ Piezoelectric: Pressure → Electricity',
+    inputTitle: '⚡ Input: Applied Pressure', inputDesc: 'Increase pressure on the piezoelectric crystal to generate electrical output.',
+    slider1Label: 'Applied Force (N)', slider2Label: 'Frequency (Hz)',
+    out1: { label: 'Electrical Output', unit: 'mV' }, out2: { label: 'Response Intensity', unit: '%' }, out3: { label: 'Conversion Efficiency', unit: '%' },
+    explain: 'Applying mechanical pressure to piezoelectric crystals distorts their atomic lattice, creating a charge imbalance that generates voltage. <strong>More pressure = more lattice distortion = more voltage.</strong>',
+    calculate: (force, freq) => ({ v1: Math.min(250, Math.round(force * 2.4 * (1 + freq * 0.005) * (0.85 + Math.random() * 0.1))), v2: Math.min(100, Math.round(force * 0.85 + freq * 0.12)), v3: Math.round(Math.max(15, Math.min(95, 40 + force * 0.35 - Math.abs(freq - 50) * 0.2))) }),
+    whatChanged: (f) => f > 70 ? 'High voltage — significant charge separation' : f < 30 ? 'Low pressure — minimal charge displacement' : 'Moderate pressure — steady output',
+    whyChanged: (f) => f > 70 ? 'Strong pressure creates large lattice deformation → bigger charge displacement → higher voltage' : f < 30 ? 'Insufficient pressure to distort crystal significantly' : 'Crystal lattice moderately deformed, proportional voltage via direct piezoelectric effect'
+  },
+  sma: {
+    title: '🔩 SMA: Temperature → Shape Recovery',
+    inputTitle: '🔩 Input: Applied Temperature', inputDesc: 'Heat the shape memory alloy to trigger phase transformation.',
+    slider1Label: 'Temperature (°C)', slider2Label: 'Deformation (%)',
+    out1: { label: 'Shape Recovery', unit: '%' }, out2: { label: 'Phase Transition', unit: '%' }, out3: { label: 'Actuation Force', unit: 'N' },
+    explain: 'SMAs exist in two phases: <strong>martensite</strong> (low temp) and <strong>austenite</strong> (high temp). Heating triggers transformation → shape recovery.',
+    calculate: (temp, def) => ({ v1: Math.max(0, Math.min(100, Math.round((temp - 45) * 2.5 + def * 0.3))), v2: Math.round(Math.min(100, Math.max(0, (temp - 30) * 1.8))), v3: Math.min(120, Math.round(Math.max(0, Math.min(100, (temp - 45) * 2.5 + def * 0.3)) * 0.8 * (1 + def * 0.01))) }),
+    whatChanged: (t) => t > 70 ? 'Full austenite — maximum recovery' : t > 45 ? 'Partial phase transformation' : 'Below transition — martensite phase',
+    whyChanged: (t) => t > 70 ? 'Temperature exceeds austenite finish → full crystal transformation → memorized shape restored' : t > 45 ? 'Between transition points → partial crystal transformation' : 'Low-temp martensite phase — atoms in twinned structure, no recovery'
+  },
+  thermo: {
+    title: '🌡️ Thermochromic: Temperature → Color',
+    inputTitle: '🌡️ Input: Surface Temperature', inputDesc: 'Heat thermochromic material to trigger color transitions.',
+    slider1Label: 'Temperature (°C)', slider2Label: 'Coating Thickness (μm)',
+    out1: { label: 'Color Shift', unit: 'nm' }, out2: { label: 'Transition Progress', unit: '%' }, out3: { label: 'Reversibility', unit: '%' },
+    explain: 'Thermochromic dyes change molecular structure with temperature, absorbing different wavelengths → <strong>visible color change.</strong>',
+    calculate: (temp, thick) => ({ v1: Math.min(600, Math.round(Math.max(0, (temp - 25) * 6 * (1 + thick * 0.005)))), v2: Math.round(Math.min(100, Math.max(0, (temp - 25) * 1.5))), v3: Math.max(0, Math.min(100, Math.round(Math.max(40, 100 - (temp - 60) * 0.8 - thick * 0.1)))) }),
+    whatChanged: (t) => t > 70 ? 'Full color shift — high-temp phase' : t > 35 ? 'Color changing — molecular rearrangement' : 'Below transition — base color',
+    whyChanged: (t) => t > 70 ? 'Temperature far exceeds transition → dye molecules fully rearrange → max wavelength change' : t > 35 ? 'Crossing threshold → leuco dye partially reorganizes' : 'Below critical point — molecular structure stable'
+  },
+  electro: {
+    title: '🔋 Electrochromic: Voltage → Tint',
+    inputTitle: '🔋 Input: Applied Voltage', inputDesc: 'Apply voltage to control smart glass transmission.',
+    slider1Label: 'Voltage (V)', slider2Label: 'Layer Thickness (nm)',
+    out1: { label: 'Transmittance', unit: '%' }, out2: { label: 'Color Density', unit: 'OD' }, out3: { label: 'Switch Speed', unit: 'ms' },
+    explain: 'Electrochromic materials change color when ions are inserted via electric field. <strong>More voltage = darker tint = less light.</strong>',
+    calculate: (v, t) => ({ v1: Math.round(Math.max(5, 95 - v * 0.85 - t * 0.05)), v2: Math.round(Math.min(100, v * 0.9 + t * 0.08)), v3: Math.round(Math.max(50, 500 - v * 3 - t * 0.5)) }),
+    whatChanged: (v) => v > 70 ? 'Very dark tint — minimal light passes' : v > 30 ? 'Partial tinting' : 'Nearly transparent',
+    whyChanged: (v) => v > 70 ? 'High voltage drives max ion insertion → film fully absorbs visible light' : v > 30 ? 'Moderate voltage partially inserts ions' : 'Low voltage — few ions migrate → transparent'
+  },
+  graphene: {
+    title: '⬡ Graphene: Strain → Resistance',
+    inputTitle: '⬡ Input: Mechanical Strain', inputDesc: 'Stretch graphene to observe piezoresistive effect.',
+    slider1Label: 'Strain (%)', slider2Label: 'Temperature (°C)',
+    out1: { label: 'Resistance Change', unit: '%' }, out2: { label: 'Band Gap', unit: 'meV' }, out3: { label: 'Carrier Mobility', unit: 'cm²/Vs' },
+    explain: 'Stretching graphene opens a band gap — electrons need more energy to flow, increasing resistance. <strong>The piezoresistive effect at atomic scale.</strong>',
+    calculate: (s, t) => ({ v1: Math.min(250, Math.round(s * 2.5 + t * 0.1)), v2: Math.min(350, Math.round(s * 3.2)), v3: Math.round(Math.max(1000, 15000 - s * 120 - t * 30)) }),
+    whatChanged: (s) => s > 60 ? 'Large resistance increase — band gap opened' : s > 20 ? 'Moderate piezoresistive response' : 'Minimal strain — near-zero band gap',
+    whyChanged: (s) => s > 60 ? 'Large strain distorts hexagonal lattice → breaks symmetry → opens band gap' : s > 20 ? 'Moderate distortion partially breaks Dirac cone symmetry' : 'Carbon hexagonal lattice symmetric → metallic conductivity preserved'
+  }
+};
+
+let currentDemo = 'piezo';
+let demoChartData = { input: [], output1: [], output2: [], output3: [] };
+let prevDemoResults = { v1: 0, v2: 0, v3: 0 };
+
+function switchDemo(type) {
+  currentDemo = type;
+  demoChartData = { input: [], output1: [], output2: [], output3: [] };
+  prevDemoResults = { v1: 0, v2: 0, v3: 0 };
+  document.querySelectorAll('.demo-type-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.demo-type-btn[data-demo="${type}"]`);
+  if (btn) btn.classList.add('active');
+  const c = DEMO_CONFIGS[type];
+  document.getElementById('demo-input-title').textContent = c.inputTitle;
+  document.getElementById('demo-input-desc').textContent = c.inputDesc;
+  document.getElementById('demo-slider-label').textContent = c.slider1Label;
+  document.getElementById('demo-slider2-label').textContent = c.slider2Label;
+  document.getElementById('demo-explain-text').innerHTML = c.explain;
+  document.getElementById('demo-out1-label').textContent = c.out1.label;
+  document.getElementById('demo-out1-unit').textContent = c.out1.unit;
+  document.getElementById('demo-out2-label').textContent = c.out2.label;
+  document.getElementById('demo-out2-unit').textContent = c.out2.unit;
+  document.getElementById('demo-out3-label').textContent = c.out3.label;
+  document.getElementById('demo-out3-unit').textContent = c.out3.unit;
+  document.getElementById('demo-slider').value = 50;
+  document.getElementById('demo-slider2').value = 50;
+  document.getElementById('demo-slider-val').textContent = '50';
+  document.getElementById('demo-slider2-val').textContent = '50';
+  document.getElementById('demo-what').textContent = '—';
+  document.getElementById('demo-why').textContent = '—';
+  const ll = document.getElementById('demo-led-label');
+  if (ll) ll.textContent = type === 'piezo' ? 'LED Output' : type === 'sma' ? 'Heat Glow' : type === 'thermo' ? 'Color Sample' : type === 'electro' ? 'Glass Tint' : 'Strain Indicator';
+  updateDemo(); initDemoChart(); initVirtualInstruments();
+}
+
+function updateDemo() {
+  const s1 = +document.getElementById('demo-slider').value;
+  const s2 = +document.getElementById('demo-slider2').value;
+  document.getElementById('demo-slider-val').textContent = s1;
+  document.getElementById('demo-slider2-val').textContent = s2;
+  const config = DEMO_CONFIGS[currentDemo];
+  if (!config) return;
+  const r = config.calculate(s1, s2);
+  animateDemoValue('demo-out1-val', r.v1, prevDemoResults.v1);
+  animateDemoValue('demo-out2-val', r.v2, prevDemoResults.v2);
+  animateDemoValue('demo-out3-val', r.v3, prevDemoResults.v3);
+  updateSignalBars('demo-signal1', r.v1, config.out1.unit === 'mV' ? 250 : config.out1.unit === 'cm²/Vs' ? 15000 : 100);
+  updateSignalBars('demo-signal2', r.v2, 100);
+  updateSignalBars('demo-signal3', r.v3, config.out3.unit === 'N' ? 120 : config.out3.unit === 'ms' ? 500 : config.out3.unit === 'cm²/Vs' ? 15000 : 100);
+  document.querySelectorAll('.demo-output-card').forEach(c => c.classList.toggle('active-pulse', s1 > 20));
+  document.getElementById('demo-what').textContent = config.whatChanged(s1, s2, r);
+  document.getElementById('demo-why').textContent = config.whyChanged(s1, s2, r);
+  updateLED(s1); updateDigitalTwin(s1, r); updateVirtualInstruments(s1, s2, r);
+  updateDemoChart(s1, r);
+  prevDemoResults = r;
+}
+
+function animateDemoValue(id, nv, ov) {
+  const el = document.getElementById(id); el.textContent = nv;
+  el.classList.remove('value-up','value-down');
+  if (nv > ov) el.classList.add('value-up'); else if (nv < ov) el.classList.add('value-down');
+  setTimeout(() => el.classList.remove('value-up','value-down'), 600);
+}
+
+function updateSignalBars(cid, val, max) {
+  const bars = document.getElementById(cid)?.querySelectorAll('span');
+  if (!bars) return;
+  const lvl = Math.ceil((val / max) * 5);
+  bars.forEach((b, i) => { b.classList.remove('lit','lit-warn'); if (i < lvl) b.classList.add('lit'); });
+}
+
+// LED Glow
+function updateLED(force) {
+  const led = document.getElementById('demo-led');
+  if (!led) return;
+  led.classList.remove('glow-low','glow-med','glow-high');
+  if (force > 70) led.classList.add('glow-high');
+  else if (force > 35) led.classList.add('glow-med');
+  else if (force > 10) led.classList.add('glow-low');
+}
+
+// Digital Twin
+function updateDigitalTwin(force, r) {
+  const dtV = document.getElementById('dt-voltage');
+  const dtI = document.getElementById('dt-insight');
+  if (dtV) dtV.textContent = r.v1;
+  if (dtI) {
+    if (force > 70) dtI.textContent = `High lattice deformation. Charge: ${Math.round(force*0.8)} pC. Efficiency: ${r.v3}%. Fatigue risk: ${force>90?'elevated':'normal'}. Lifespan: ~${Math.round(1e6/(force*10))}k cycles.`;
+    else if (force > 30) dtI.textContent = `Moderate crystal distortion. Charge: ${Math.round(force*0.5)} pC. Within safe elastic limits. 10M+ cycle lifespan predicted.`;
+    else dtI.textContent = 'Minimal deformation. Crystal near-rest. Monitoring sub-threshold charge movement and thermal noise.';
+  }
+}
+
+// Virtual Instruments
+function initVirtualInstruments() {
+  const a = document.getElementById('vi-atomic');
+  if (a) { a.innerHTML = ''; for (let i=0;i<24;i++) { const d=document.createElement('div'); d.style.cssText='width:12px;height:12px;border-radius:50%;background:var(--blue);opacity:0.6;transition:all 0.3s;margin:auto'; a.appendChild(d); } }
+}
+
+function updateVirtualInstruments(s1, s2, r) {
+  // Thermal
+  const mk = document.getElementById('vi-thermal-marker');
+  if (mk) mk.style.left = Math.min(95,Math.max(5,s1))+'%';
+  const tt = document.getElementById('vi-thermal-text');
+  if (tt) tt.textContent = s1>70?'High thermal energy — approaching transition':'Moderate temperature — stable range';
+
+  // Atomic lattice
+  document.querySelectorAll('#vi-atomic div').forEach(dot => {
+    const j = s1>50?(Math.random()-0.5)*s1*0.06:0;
+    dot.style.transform = `scale(${1-s1*0.002}) translate(${j}px,${j}px)`;
+    dot.style.opacity = 0.4+s1/200;
+    dot.style.background = s1>70?'var(--gold)':s1>40?'var(--teal)':'var(--blue)';
+  });
+  const at = document.getElementById('vi-atomic-text');
+  if (at) at.textContent = s1>70?'Heavy deformation — atoms displaced':s1>40?'Moderate strain — elastic':'Lattice at rest';
+
+  // Radiation
+  const rl = document.getElementById('vi-rad-level'), rt = document.getElementById('vi-rad-text');
+  if (rl) { rl.textContent = s1>85?'CAUTION':'SAFE'; rl.style.color = s1>85?'var(--gold)':'var(--teal)'; }
+  if (rt) rt.textContent = s1>85?'High energy — monitoring for micro-damage':'Normal range — no radiation interaction';
+
+  // Mini charts
+  renderMiniChart('vi-spectro','spectro',s1);
+  renderMiniChart('vi-stress','stress',s1);
+  renderMiniChart('vi-electrical','electrical',s1);
+}
+
+function renderMiniChart(canvasId, type, s1) {
+  const cv = document.getElementById(canvasId);
+  if (!cv) return;
+  const k = 'vi_'+type;
+  if (STATE.charts[k]) STATE.charts[k].destroy();
+  let labels, data, color;
+  if (type==='spectro') { labels=['200','300','400','500','600','700','800']; data=labels.map((_,i)=>Math.round(10+s1*Math.sin((i+1)*0.8)*0.8+Math.random()*5)); color='#7c6cfc'; }
+  else if (type==='stress') { labels=['0','0.5','1.0','1.5','2.0','2.5','3.0']; data=labels.map((_,i)=>Math.round(s1*0.6*Math.min(1,i*0.4)+(i>4?-s1*0.1:0))); color='#f59e0b'; }
+  else { labels=['0','20','40','60','80','100']; data=labels.map((_,i)=>Math.round(s1*0.02*(+labels[i])+Math.random()*3)); color='#00d4aa'; }
+  STATE.charts[k] = new Chart(cv, { type:'line', data:{labels,datasets:[{data,borderColor:color,backgroundColor:color+'15',tension:0.4,fill:true,pointRadius:0,borderWidth:1.5}]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:false},y:{display:false}}} });
+}
+
+// Demo Chart
+function initDemoChart() {
+  if (STATE.charts.demo) STATE.charts.demo.destroy();
+  demoChartData = { input:[], output1:[], output2:[], output3:[] };
+  const c = DEMO_CONFIGS[currentDemo];
+  STATE.charts.demo = new Chart(document.getElementById('demo-chart'), {
+    type:'line', data:{ labels:[], datasets:[
+      {label:'Input',data:[],borderColor:'#6b7fa3',borderDash:[5,5],tension:0.3,fill:false,yAxisID:'y'},
+      {label:c.out1.label,data:[],borderColor:'#4a9df8',backgroundColor:'rgba(74,157,248,0.08)',tension:0.4,fill:true,yAxisID:'y1'},
+      {label:c.out2.label,data:[],borderColor:'#00d4aa',backgroundColor:'rgba(0,212,170,0.08)',tension:0.4,fill:true,yAxisID:'y1'},
+      {label:c.out3.label,data:[],borderColor:'#7c6cfc',backgroundColor:'rgba(124,108,252,0.08)',tension:0.4,fill:true,yAxisID:'y1'}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{labels:{color:'#7b92ad',font:{family:'DM Sans',size:11}}},title:{display:true,text:'Input → Output Over Time',color:'#7b92ad',font:{family:'Syne',size:13}}},
+      scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#3e5470',font:{size:10}}},y:{position:'left',title:{display:true,text:'Input',color:'#6b7fa3'},grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#6b7fa3'},min:0,max:100},y1:{position:'right',title:{display:true,text:'Output',color:'#4a9df8'},grid:{drawOnChartArea:false},ticks:{color:'#4a9df8'},min:0}}
+    }
+  });
+}
+
+function updateDemoChart(input, r) {
+  if (!STATE.charts.demo) return;
+  const ch = STATE.charts.demo;
+  ch.data.labels.push(new Date().toLocaleTimeString('en',{hour12:false,minute:'2-digit',second:'2-digit'}));
+  ch.data.datasets[0].data.push(input); ch.data.datasets[1].data.push(r.v1); ch.data.datasets[2].data.push(r.v2); ch.data.datasets[3].data.push(r.v3);
+  if (ch.data.labels.length > 30) { ch.data.labels.shift(); ch.data.datasets.forEach(ds=>ds.data.shift()); }
+  ch.update('none');
+}
+
+function saveDemoExperiment() {
+  const c = DEMO_CONFIGS[currentDemo], s1=+document.getElementById('demo-slider').value, s2=+document.getElementById('demo-slider2').value, r=c.calculate(s1,s2);
+  STATE.experiments.unshift({ id:'demo-'+Date.now().toString(36), name:`Demo-${currentDemo}-${Date.now().toString(36).slice(-3)}`, type:currentDemo, inputs:{temp:s1,density:50,elasticity:50,conductivity:50,crystal:'FCC',notes:`Demo: ${c.title} | ${c.slider1Label}: ${s1}, ${c.slider2Label}: ${s2}`}, results:{strength:Math.round(r.v3*0.8),thermal:50,conductivity:Math.round(r.v1/2.5),durability:Math.round(r.v3*0.7),smartScore:Math.round((r.v1+r.v2+r.v3)/3*0.7),ecoScore:65,confidence:Math.round(80+Math.random()*15)}, insights:[`📈 ${c.whatChanged(s1)}`,`🔗 ${c.whyChanged(s1)}`], timestamp:new Date().toISOString() });
+  if (STATE.experiments.length>50) STATE.experiments.pop();
+  saveState(); toast('Demo experiment saved!','success');
+}
+
+function initDemoPage() { switchDemo(currentDemo); updateMaterialBadge(); }
+
+// ==========================================
+// Quick Compare — Experiment Zone
+// ==========================================
+function runQuickCompare() {
+  const gv=id=>+document.getElementById(id).value, gs=id=>document.getElementById(id).value;
+  const tA=gs('qc-type-a'),cA=gs('qc-crystal-a'),tpA=gv('qc-temp-a'),dA=gv('qc-dens-a'),eA=gv('qc-elas-a'),coA=gv('qc-cond-a');
+  const tB=gs('qc-type-b'),cB=gs('qc-crystal-b'),tpB=gv('qc-temp-b'),dB=gv('qc-dens-b'),eB=gv('qc-elas-b'),coB=gv('qc-cond-b');
+  const rA=predict(tA,tpA,dA,eA,coA,cA), rB=predict(tB,tpB,dB,eB,coB,cB);
+  document.getElementById('qc-results').style.display='block';
+  if (STATE.charts.qcRadar) STATE.charts.qcRadar.destroy();
+  STATE.charts.qcRadar = new Chart(document.getElementById('qc-radar'),{type:'radar',data:{labels:['Strength','Thermal','Conductivity','Durability','Eco Score'],datasets:[{label:`A: ${tA} (${cA})`,data:[rA.strength,rA.thermal,rA.conductivity,rA.durability,rA.ecoScore],borderColor:'#4a9df8',backgroundColor:'rgba(74,157,248,0.15)',pointBackgroundColor:'#4a9df8'},{label:`B: ${tB} (${cB})`,data:[rB.strength,rB.thermal,rB.conductivity,rB.durability,rB.ecoScore],borderColor:'#7c6cfc',backgroundColor:'rgba(124,108,252,0.15)',pointBackgroundColor:'#7c6cfc'}]},options:radarOpts()});
+  const props=[{key:'strength',label:'Strength',icon:'🔩'},{key:'thermal',label:'Thermal',icon:'🌡️'},{key:'conductivity',label:'Conductivity',icon:'⚡'},{key:'durability',label:'Durability',icon:'🛡️'},{key:'ecoScore',label:'Eco Score',icon:'🌿'},{key:'smartScore',label:'Smart Score',icon:'📊'}];
+  let wA=0,wB=0;
+  const rows=props.map(p=>{const a=rA[p.key],b=rB[p.key],w=a>b?'a':b>a?'b':'tie';if(w==='a')wA++;else if(w==='b')wB++;return`<div class="qc-row"><div class="qc-val ${w==='a'?'winner':w==='tie'?'tie':'loser'}">${a}</div><div class="qc-row-label">${p.icon} ${p.label}</div><div class="qc-val ${w==='b'?'winner':w==='tie'?'tie':'loser'}">${b}</div></div>`;}).join('');
+  const verdict=wA>wB?`<strong style="color:var(--blue)">Material A wins ${wA}–${wB}</strong>`:wB>wA?`<strong style="color:var(--purple)">Material B wins ${wB}–${wA}</strong>`:`<strong style="color:var(--gold)">Tie ${wA}–${wB}</strong>`;
+  document.getElementById('qc-breakdown').innerHTML=`<div class="qc-row" style="border-bottom:2px solid var(--card-border);padding-bottom:0.5rem;margin-bottom:0.5rem"><div style="font-weight:700;color:var(--blue);font-size:0.82rem">Material A</div><div style="font-size:0.72rem;color:var(--text-dim)">PROPERTY</div><div style="font-weight:700;color:var(--purple);font-size:0.82rem">Material B</div></div>${rows}<div style="margin-top:1rem;padding:0.85rem;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);font-size:0.85rem">${verdict}</div>`;
+  document.getElementById('qc-results').scrollIntoView({behavior:'smooth',block:'start'});
+  toast('Comparison complete!','success');
+}
+
+</script>
+</body>
+</html>
